@@ -1,3 +1,4 @@
+import { studioDescription, studioName, studioPages } from './studioContent';
 import { seoPages } from './studioSeoData';
 
 export const siteUrl = 'https://filzingerlab.de';
@@ -20,8 +21,8 @@ export type RouteSeo = {
 
 const homeRoute: RouteSeo = {
   path: '/',
-  title: 'filzinger.lab | AI Product Studio für digitale Produkte',
-  description: 'filzinger.lab entwickelt fokussierte digitale AI-Produkte – von Product Discovery und Prototyping bis zu MVP, SaaS und laufendem Betrieb.',
+  title: `${studioName} | AI Lab & 3D Lab`,
+  description: studioDescription,
   indexable: true,
   jsonLd: {
     '@context': 'https://schema.org',
@@ -31,19 +32,19 @@ const homeRoute: RouteSeo = {
         sameAs: ['https://www.linkedin.com/in/florian-filzinger', 'https://www.instagram.com/filzinger_ai/'],
       },
       {
-        '@type': 'Brand', '@id': brandId, name: 'filzinger.lab', url: `${siteUrl}/`, logo: `${siteUrl}/favicon.svg`,
+        '@type': 'Brand', '@id': brandId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`, logo: `${siteUrl}/favicon.svg`,
       },
       {
-        '@type': 'Organization', '@id': organizationId, name: 'filzinger.lab', url: `${siteUrl}/`,
-        description: 'filzinger.lab ist ein AI Product Studio für fokussierte digitale Produkte.',
+        '@type': 'Organization', '@id': organizationId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`,
+        description: studioDescription,
         logo: `${siteUrl}/favicon.svg`, founder: { '@id': personId }, brand: { '@id': brandId },
       },
       {
-        '@type': 'WebSite', '@id': websiteId, name: 'filzinger.lab', url: `${siteUrl}/`,
+        '@type': 'WebSite', '@id': websiteId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`,
         publisher: { '@id': organizationId }, creator: { '@id': personId }, inLanguage: 'de-DE',
       },
       {
-        '@type': 'WebPage', '@id': `${siteUrl}/#webpage`, name: 'filzinger.lab | AI Product Studio', url: `${siteUrl}/`,
+        '@type': 'WebPage', '@id': `${siteUrl}/#webpage`, name: studioName, url: `${siteUrl}/`,
         isPartOf: { '@id': websiteId }, about: { '@id': organizationId }, publisher: { '@id': organizationId },
       },
       {
@@ -67,9 +68,9 @@ function withEcosystemGraph(url: string, page: { headline: string; description: 
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Person', '@id': personId, name: 'Florian Filzinger', url: personUrl, sameAs: ['https://www.linkedin.com/in/florian-filzinger', 'https://www.instagram.com/filzinger_ai/'] },
-      { '@type': 'Brand', '@id': brandId, name: 'filzinger.lab', url: `${siteUrl}/`, logo: `${siteUrl}/favicon.svg` },
-      { '@type': 'Organization', '@id': organizationId, name: 'filzinger.lab', url: `${siteUrl}/`, founder: { '@id': personId }, brand: { '@id': brandId } },
-      { '@type': 'WebSite', '@id': websiteId, name: 'filzinger.lab', url: `${siteUrl}/`, publisher: { '@id': organizationId }, creator: { '@id': personId }, inLanguage: 'de-DE' },
+      { '@type': 'Brand', '@id': brandId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`, logo: `${siteUrl}/favicon.svg` },
+      { '@type': 'Organization', '@id': organizationId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`, founder: { '@id': personId }, brand: { '@id': brandId } },
+      { '@type': 'WebSite', '@id': websiteId, name: studioName, alternateName: 'filzinger.lab', url: `${siteUrl}/`, publisher: { '@id': organizationId }, creator: { '@id': personId }, inLanguage: 'de-DE' },
       { '@type': 'WebPage', '@id': `${url}#webpage`, name: page.headline, description: page.description, url, isPartOf: { '@id': websiteId }, publisher: { '@id': organizationId } },
       ...graph,
     ],
@@ -212,7 +213,17 @@ const directoryRoutes: RouteSeo[] = [
   }),
 }));
 
-export const indexableRoutes: readonly RouteSeo[] = [homeRoute, ...studioRoutes, ...directoryRoutes, ...legalRoutes];
+const labAndStudioRoutes: RouteSeo[] = studioPages.map(({ path, name, title, description }) => ({
+  path,
+  title: `${title} | ${studioName}`,
+  description,
+  indexable: true,
+  jsonLd: withEcosystemGraph(`${siteUrl}${path}`, { headline: name, description }, {
+    '@graph': [breadcrumbData(path, name)],
+  }),
+}));
+
+export const indexableRoutes: readonly RouteSeo[] = [homeRoute, ...labAndStudioRoutes, ...studioRoutes, ...directoryRoutes, ...legalRoutes];
 
 export const notFoundSeo: RouteSeo = {
   path: '/404',
@@ -233,5 +244,5 @@ export function normalizePath(pathname: string) {
 
 export function getRouteSeo(pathname: string) {
   const path = normalizePath(pathname);
-  return indexableRoutes.find((route) => route.path === path) ?? null;
+  return indexableRoutes.find((route) => normalizePath(route.path) === path) ?? null;
 }

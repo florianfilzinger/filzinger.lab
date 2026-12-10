@@ -29,7 +29,7 @@ function renderDocument(route, body) {
     .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*("\s*\/?>)/, `$1${escapeAttribute(route.title)}$2`)
     .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*("\s*\/?>)/, `$1${escapeAttribute(route.description)}$2`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root" data-route="${escapeAttribute(route.path.replace(/\/+$/, '') || '/')}">${body}</div>`);
 
   return html;
 }
