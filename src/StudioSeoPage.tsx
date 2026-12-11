@@ -1,14 +1,14 @@
 import type { StudioSeoPage as StudioSeoPageData } from './studioSeoData';
 
-const contactEmail = 'filzinger.lab@gmail.com';
+import { aboutPath, contactEmail, labs, projectsPath } from './studioContent';
 
 export function StudioSeoPage({ page }: { page: StudioSeoPageData }) {
   const ctaHref = page.ctaHref ?? `mailto:${contactEmail}?subject=${encodeURIComponent(page.subject)}`;
   const ctaLabel = page.ctaLabel ?? 'Produktidee besprechen';
 
   return (
-    <>
-      <section className="hero">
+    <main className="legacy-main" id="main-content" tabIndex={-1}>
+      <header className="hero">
         <div className="hero-content">
           <p className="eyebrow eyebrow-chip">{page.eyebrow}</p>
           <h1>{page.headline}</h1>
@@ -17,9 +17,11 @@ export function StudioSeoPage({ page }: { page: StudioSeoPageData }) {
             <a className="primary-link" href={ctaHref}>{ctaLabel}</a>
             <a className="secondary-link" href="#inhalte">Mehr erfahren</a>
           </div>
+          {page.path === '/product-studio' && <p className="legacy-crosslink">Die digitale Produktarbeit ist heute im <a href={labs.ai.path}>AI Lab</a> gebündelt. <a href={aboutPath}>Über das Studio</a></p>}
+          {page.path === '/produkte' && <p className="legacy-crosslink"><a href={projectsPath}>Alle Projekte aus AI Lab und 3D Lab</a></p>}
         </div>
-      </section>
-      <main id="inhalte">
+      </header>
+      <div className="legacy-body" id="inhalte">
         {page.sections.map((section) => (
           <section className="content-section" key={section.title}>
             <div className="section-heading"><h2>{section.title}</h2></div>
@@ -36,7 +38,7 @@ export function StudioSeoPage({ page }: { page: StudioSeoPageData }) {
           <p>{page.ctaText}</p>
           <a href={ctaHref}>{ctaLabel}</a>
         </section>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

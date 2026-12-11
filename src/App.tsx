@@ -1,66 +1,23 @@
+import { CubeMark } from './StudioVisuals';
 import { useEffect, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AboutPage, LabPage, ProjectsPage, StudioHome } from './StudioPages';
+import { aboutPath, contactEmail, labs, projectsPath, studioName } from './studioContent';
 import { StudioSeoPage } from './StudioSeoPage';
 import { DirectoryPage, type DirectoryGroup } from './DirectoryPage';
 import { knowledgeSeoPages } from './knowledgeSeoData';
 import { getStudioSeoPage, studioSeoPages } from './studioSeoData';
 import { getRouteSeo, normalizePath, notFoundSeo, siteUrl, type RouteSeo } from './siteSeo';
 
-const products = [
-  {
-    name: 'WeightCoach AI',
-    text: 'Hilft beim Dokumentieren von Gewicht, Mahlzeiten und Routinen, damit Fortschritt im Alltag besser nachvollziehbar wird.',
-    status: 'Live product',
-    statusTone: 'live',
-    focus: 'Gewichtsverlauf',
-    proof: 'Tracking, Ernährung, Routinen',
-    href: 'https://weightcoach-ai.de',
-    image: '/stitch/weightcoach-ai.png',
-  },
-  {
-    name: 'Fußball Training AI',
-    text: 'Strukturiert Trainingseinheiten, Übungen und Entwicklung, damit Trainingsplanung weniger verstreut und besser auswertbar wird.',
-    status: 'In build',
-    statusTone: 'build',
-    focus: 'Trainingsplanung',
-    proof: 'Übungen, Einheiten, Entwicklung',
-    image: '/stitch/dark-factory-os.png',
-  },
-  {
-    name: 'Weitere Produkte folgen',
-    text: 'Neue Produkte entstehen dort, wo wiederkehrende Arbeit mit klarer Software einfacher, überprüfbarer und nützlicher wird.',
-    status: 'Pipeline',
-    statusTone: 'pipeline',
-    focus: 'Produktentwicklung',
-    proof: 'Workflows, Daten, Interfaces',
-    image: '/stitch/cube-logo-reference.png',
-  },
+const studioLinks = [
+  { href: labs.ai.path, label: labs.ai.name },
+  { href: labs.physical.path, label: labs.physical.name },
+  { href: projectsPath, label: 'Projekte' },
+  { href: aboutPath, label: 'Über das Studio' },
 ];
 
-const principles = ['AI Products', 'Automation', 'Data', 'Interfaces', 'Operations'];
+const studioLandingPaths = new Set(['/', ...studioLinks.map(({ href }) => normalizePath(href))]);
+const studioNavigation = [...studioLinks, { href: '/#contact', label: 'Kontakt' }];
 
-const ecosystemLinks = [
-  { label: 'Filzinger AI Consulting', href: 'https://filzinger-ai.de/' },
-  { label: 'filzinger.lab', href: 'https://filzingerlab.de/' },
-  { label: 'WeightCoach AI', href: 'https://weightcoach-ai.de/' },
-];
-
-const factoryLayers = [
-  {
-    name: 'Verstehen',
-    detail: 'Wiederkehrende Aufgaben werden so lange verdichtet, bis ein konkretes Produktproblem sichtbar ist.',
-  },
-  {
-    name: 'Bauen',
-    detail: 'AI, Automatisierung und Oberfläche werden zu einem Werkzeug verbunden, das im Alltag benutzt werden kann.',
-  },
-  {
-    name: 'Verbessern',
-    detail: 'Live-Produkte werden anhand echter Nutzung geprüft, vereinfacht und gezielt weiterentwickelt.',
-  },
-];
-
-const contactEmail = 'filzinger.lab@gmail.com';
 const caseStudyPages = studioSeoPages.filter((page) => page.path.startsWith('/case-studies/'));
 const caseStudiesOverview = [
   'Die Case Studies von filzinger.lab dokumentieren reale Produktarbeit anhand vorhandener Produkte. Im Mittelpunkt stehen nicht nachträglich konstruierte Erfolgsgeschichten, sondern Ausgangsproblem, Zielgruppe, Produktentscheidungen, technische Umsetzung und bewusst gesetzte Grenzen. Der derzeit veröffentlichte Fall beschreibt WeightCoach AI als erstes Live-Produkt des Studios.',
@@ -83,216 +40,50 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
   const routeSeo = getRouteSeo(pathname);
   const isCaseStudiesOverview = pathname === '/case-studies';
   const isKnowledgeOverview = pathname === '/wissen';
-  const shouldReduceMotion = useReducedMotion();
   usePageMeta(routeSeo ?? notFoundSeo);
 
   return (
-    <div className="site-shell">
+    <div className={studioLandingPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
+      <a className="skip-link" href="#main-content">Zum Inhalt</a>
       <header className="topbar">
-        <a className="brand-mark" href="/" aria-label="filzinger.lab Start">
+        <a className="brand-mark" href="/" aria-label="filzinger.lab Product Studio · Startseite" aria-current={pathname === '/' ? 'page' : undefined}>
           <CubeMark />
-          <span className="wordmark"><span>filzinger</span><span>.lab</span></span>
+          <span className="studio-wordmark"><strong>filzinger<span>.lab</span></strong><span>Product Studio</span></span>
         </a>
         <nav className="nav-links" aria-label="Hauptnavigation">
-          <a href="/product-studio">Product Studio</a>
-          <a href="/produkte">Produkte</a>
-          <a href="/case-studies">Case Studies</a>
-          <a href="/wissen">Wissen</a>
-          <a href="https://filzinger-ai.de/" target="_blank" rel="noreferrer">Consulting</a>
+          {studioNavigation.map(({ href, label }) => (
+            <a key={href} href={href} aria-current={normalizePath(href) === pathname ? 'page' : undefined}>{label}</a>
+          ))}
         </nav>
       </header>
 
-      {legalPage ? (
+      {pathname === '/' ? (
+        <StudioHome />
+      ) : pathname === normalizePath(labs.ai.path) ? (
+        <LabPage kind="ai" />
+      ) : pathname === normalizePath(labs.physical.path) ? (
+        <LabPage kind="physical" />
+      ) : pathname === normalizePath(projectsPath) ? (
+        <ProjectsPage />
+      ) : pathname === normalizePath(aboutPath) ? (
+        <AboutPage />
+      ) : legalPage ? (
         <LegalPage page={legalPage} />
       ) : isCaseStudiesOverview ? (
         <DirectoryPage eyebrow="Case Studies" title="Case Studies" intro="Reale Produktarbeit, zentrale Entscheidungen und technische Umsetzung im Überblick." overview={caseStudiesOverview} groups={[{ title: 'WeightCoach AI im Detail', pages: caseStudyPages }]} />
       ) : isKnowledgeOverview ? (
-        <DirectoryPage eyebrow="Wissen" title="Wissen zu AI-Produkten" intro="Alle bestehenden Artikel zu Produktstrategie, Entwicklung, Design und Betrieb thematisch geordnet." groups={knowledgeGroups} />
+        <DirectoryPage eyebrow="Wissen" title="Wissen zu AI-Produkten" intro="Alle bestehenden Artikel zu Produktstrategie, Entwicklung, Design, Tests und Betrieb thematisch geordnet." groups={knowledgeGroups} />
       ) : studioPage ? (
         <StudioSeoPage page={studioPage} />
-      ) : !routeSeo ? (
-        <NotFoundPage />
       ) : (
-        <>
-          <section className="hero" id="hero">
-            <div className="hero-orb" aria-hidden="true" />
-            <motion.div className="hero-content" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-              <p className="eyebrow eyebrow-chip">AI Product Studio</p>
-              <h1>
-                <span className="hero-title-line">Vom</span>{' '}
-                <span className="hero-title-line">Experiment</span>{' '}
-                <span className="hero-title-line hero-title-accent">zum Produkt.</span>
-              </h1>
-              <p className="hero-copy">
-                filzinger.lab ist ein AI Product Studio. Es entwickelt schlanke digitale Produkte, die wiederkehrende Aufgaben strukturieren,
-                Daten nutzbar machen und klare Entscheidungen unterstützen.
-              </p>
-              <div className="hero-actions">
-                <a className="primary-link" href="#products">Produkte ansehen</a>
-                <a className="secondary-link" href={`mailto:${contactEmail}`}>Kontakt aufnehmen</a>
-              </div>
-            </motion.div>
-            <div className="hero-visual" aria-hidden="true">
-              <CubeMark />
-            </div>
-          </section>
-
-          <main>
-            <Section id="vision" label="Studio" title="Ein AI Product Studio für konkrete Arbeits- und Alltagssysteme.">
-              <div className="vision-grid">
-                <p>
-                  filzinger.lab baut eigene AI-Produkte statt Projektpräsentationen. Der Fokus liegt auf kleinen, belastbaren Anwendungen,
-                  die ein klares Problem lösen und über Zeit besser werden.
-                </p>
-                <p>
-                  Das erste Produkt ist WeightCoach AI: ein digitaler Begleiter für Gewichtsverlauf, Mahlzeiten und Routinen. Weitere Produkte
-                  folgen dort, wo Software wiederkehrende Arbeit spürbar ordnen kann.
-                </p>
-              </div>
-              <div className="principles">
-                {principles.map((principle) => (
-                  <span key={principle}>{principle}</span>
-                ))}
-              </div>
-              <a className="secondary-link section-link" href="/produkte">Alle Produkte ansehen</a>
-            </Section>
-
-            <Section id="discover" label="Entdecken" title="Produktarbeit und Wissen im Überblick.">
-              <div className="directory-grid directory-grid--compact">
-                <a className="directory-card" href="/case-studies"><h3>Case Studies</h3><p>Reale Produktentscheidungen und technische Umsetzung nachvollziehen.</p><span>Case Studies ansehen →</span></a>
-                <a className="directory-card" href="/wissen"><h3>Wissensbereich</h3><p>Artikel zu AI-MVPs, Architektur, Design, Tests und Betrieb entdecken.</p><span>Wissen ansehen →</span></a>
-              </div>
-            </Section>
-
-            <Section id="products" label="Produkte" title="Eigene AI-Produkte mit klarem Nutzen.">
-              <div className="product-grid">
-                {products.map((product, index) => (
-                  <motion.article
-                    className="product-card"
-                    key={product.name}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.24 }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <div className="product-media">
-                      <img src={product.image} alt="" loading="lazy" />
-                      <span className={`status-badge status-badge--${product.statusTone}`}>{product.status}</span>
-                    </div>
-                    <div className="product-tags" aria-label={`${product.name} Kategorien`}>
-                      <span>{product.focus}</span>
-                      <span>{product.proof}</span>
-                    </div>
-                    <h3>
-                      {'href' in product ? (
-                        <a href={product.href} target="_blank" rel="noreferrer">{product.name}</a>
-                      ) : (
-                        product.name
-                      )}
-                    </h3>
-                    <p>{product.text}</p>
-                    <dl>
-                      <div>
-                        <dt>Focus</dt>
-                        <dd>{product.focus}</dd>
-                      </div>
-                      <div>
-                        <dt>System</dt>
-                        <dd>{product.proof}</dd>
-                      </div>
-                    </dl>
-                  </motion.article>
-                ))}
-              </div>
-            </Section>
-
-            <section className="factory-section" id="factory">
-              <div className="factory-intro">
-                <div>
-                  <p className="eyebrow">Dark Factory</p>
-                  <h2>Die Arbeitsweise hinter dem Studio.</h2>
-                </div>
-                <p>
-                  Dark Factory beschreibt die interne Produktarbeit von filzinger.lab: Aufgaben verstehen, Datenflüsse ordnen,
-                  Automatisierung sinnvoll einsetzen und daraus nutzbare Software bauen.
-                </p>
-              </div>
-              <div className="factory-layers" aria-label="Dark Factory Ebenen">
-                {factoryLayers.map((layer, index) => (
-                  <motion.article
-                    key={layer.name}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.26 }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <strong>{layer.name}</strong>
-                    <p>{layer.detail}</p>
-                  </motion.article>
-                ))}
-              </div>
-            </section>
-
-            <Section id="about" label="About" title="Gebaut für ruhige, belastbare Produktarbeit.">
-              <div className="about-copy">
-                <p>
-                  Der Fokus liegt auf wenigen eigenen Produkten. Strategie, Design, Engineering und AI-Automation werden gemeinsam gedacht,
-                  damit aus einer Idee ein nutzbares System wird.
-                </p>
-                <p>
-                  WeightCoach AI zeigt diesen Ansatz im ersten Live-Produkt. Es verbindet einfache Dokumentation mit strukturierter Auswertung,
-                  ohne Nutzerinnen und Nutzer mit unnötiger Komplexität zu belasten.
-                </p>
-              </div>
-            </Section>
-
-            <section className="founder-section" aria-labelledby="founder-title">
-              <article className="founder-card">
-                <div className="founder-media">
-                  <img src="/stitch/founder-florian-filzinger.png" alt="Florian Filzinger" loading="lazy" />
-                  <div className="founder-identity">
-                    <h2 id="founder-title">Florian<br />Filzinger</h2>
-                    <p>Gründer &amp; Lead Engineer</p>
-                  </div>
-                </div>
-                <div className="founder-body">
-                  <p>
-                    "Unser Fokus liegt auf der Entwicklung von Software, die komplexe Probleme löst. Wir schließen die Lücke zwischen
-                    AI-Forschung und Produktionsrealität, indem wir technisch fundierte und architektonisch robuste Produkte bauen."
-                  </p>
-                  <div className="founder-tags" aria-label="Schwerpunkte">
-                    <span>AI Engineering</span>
-                    <span>Systemarchitektur</span>
-                    <span>Produktentwicklung</span>
-                    <span>Automatisierung</span>
-                  </div>
-                </div>
-              </article>
-            </section>
-
-            <section className="updates-section" aria-labelledby="updates-title">
-              <h2 id="updates-title">Early Access / Alpha Updates</h2>
-              <p>Frühe Einblicke in neue Produkte, Alpha-Releases und technische Produktentscheidungen.</p>
-              <div className="updates-form">
-                <a className="primary-link" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Early Access / Alpha Updates')}`}>Updates per E-Mail an {contactEmail} anfragen</a>
-              </div>
-            </section>
-
-            <section className="contact-section" id="contact">
-              <p className="eyebrow">Kontakt</p>
-              <h2>Für Produktideen, AI-Systeme und fokussierte Automatisierung.</h2>
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-            </section>
-          </main>
-        </>
+        <NotFoundPage />
       )}
 
       <footer className="site-footer">
-        <div className="site-footer__brand"><span>© 2026 filzinger.lab</span><span className="site-footer__tagline">AI Product Studio</span></div>
+        <div className="site-footer__brand"><span>© 2026 filzinger.lab</span><span className="site-footer__tagline">{studioName}</span></div>
         <div className="site-footer__groups">
-          <nav aria-label="Navigation"><span className="site-footer__label">Navigation</span><a href="/product-studio">Product Studio</a><a href="/produkte">Produkte</a><a href="/case-studies">Case Studies</a><a href="/wissen">Wissen</a><a href="/#about">Über mich</a></nav>
-          <nav aria-label="Projekte"><span className="site-footer__label">Projekte</span>{ecosystemLinks.map((link) => (<a href={link.href} key={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>))}</nav>
+          <nav aria-label="Studio"><span className="site-footer__label">Studio</span>{studioNavigation.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}</nav>
+          <nav aria-label="Publikationen und Marken"><span className="site-footer__label">Entdecken</span><a href="/case-studies">Case Studies</a><a href="/wissen">Wissen</a><a href="/product-studio">Digitale Produktarbeit</a><a href="/produkte">Produktübersicht</a><a href="https://filzinger-ai.de/" target="_blank" rel="noopener noreferrer">Filzinger AI Consulting</a><a href="https://weightcoach-ai.de/" target="_blank" rel="noopener noreferrer">WeightCoach AI</a></nav>
           <nav aria-label="Social Media"><span className="site-footer__label">Social</span><a href="https://www.linkedin.com/in/florian-filzinger" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/filzinger_ai/" target="_blank" rel="noopener noreferrer" aria-label="Filzinger AI auf Instagram">Instagram</a></nav>
           <nav aria-label="Rechtliches"><span className="site-footer__label">Rechtliches</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/nutzungsbedingungen">Nutzungsbedingungen</a><a href={`mailto:${contactEmail}`}>Kontakt</a></nav>
         </div>
@@ -307,7 +98,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
   impressum: {
     label: 'Rechtliche Angaben',
     title: 'Impressum',
-    intro: 'Angaben zum Verantwortlichen für filzinger.lab.',
+    intro: 'Angaben gemäß § 5 DDG für filzinger.lab.',
     sections: [
       {
         title: 'Verantwortlich',
@@ -336,7 +127,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
       },
       {
         title: 'Hinweis zum Angebot',
-        body: <p>filzinger.lab ist eine Website für ein unabhängiges AI Product Studio. Die Seite stellt keine medizinische, rechtliche oder finanzielle Beratung bereit.</p>,
+        body: <p>filzinger.lab ist eine Website für ein unabhängiges Entwicklungsstudio für digitale und physische Produkte. Die Seite stellt keine medizinische, rechtliche oder finanzielle Beratung bereit.</p>,
       },
     ],
   },
@@ -349,7 +140,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
         title: 'Verantwortlicher und Kontakt',
         body: (
           <>
-            <p>Verantwortlich für die Datenverarbeitung ist Florian Filzinger.</p>
+            <p>Verantwortlich für die Datenverarbeitung ist Florian Filzinger, Judenberg 12, 89420 Höchstädt, Deutschland.</p>
             <p>
               Kontakt: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
             </p>
@@ -364,13 +155,13 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
             <p>Beim Aufruf der Website können technisch notwendige Daten wie IP-Adresse, Zeitpunkt des Zugriffs, Browserinformationen und angeforderte Ressourcen verarbeitet werden, um die Website auszuliefern und zu sichern.</p>
             <p>Das bloße Anklicken eines E-Mail-Links öffnet lediglich das lokal konfigurierte E-Mail-Programm. Dabei wird noch keine Nachricht an filzinger.lab übermittelt.</p>
             <p>Erst wenn Besucherinnen und Besucher tatsächlich eine E-Mail senden, werden die darin enthaltenen Angaben verarbeitet, um die Anfrage zu beantworten. Dazu gehören insbesondere E-Mail-Adresse, Inhalt der Nachricht und technische Versandinformationen.</p>
-            <p>Die veröffentlichte Empfängeradresse ist eine Gmail-Adresse. Google kann daher als technischer E-Mail-Dienstleister an der Verarbeitung einer tatsächlich versandten Nachricht beteiligt sein. Beim bloßen Aufruf der Website oder Anklicken des E-Mail-Links wird keine E-Mail an filzinger.lab oder Gmail übermittelt.</p>
+            <p>Die veröffentlichte Empfängeradresse ist ein Gmail-Postfach. Google ist dadurch beim Empfang und der Verarbeitung tatsächlich versandter Nachrichten als E-Mail-Dienstleister beteiligt.</p>
           </>
         ),
       },
       {
         title: 'Hosting und technische Bereitstellung',
-        body: <p>Die Website wird über Cloudflare Pages bereitgestellt. Cloudflare kann technische Zugriffsdaten und Sicherheitsprotokolle verarbeiten. Je nach technischer Bereitstellung kann eine Verarbeitung außerhalb Deutschlands oder der Europäischen Union nicht ausgeschlossen werden.</p>,
+        body: <p>Die Website wird über Cloudflare Pages bereitgestellt. Cloudflare verarbeitet bei der Auslieferung technische Daten wie IP-Adresse, Zeitpunkt und angeforderte Ressource für Bereitstellung, Sicherheit und Fehleranalyse. Je nach technischer Verarbeitung durch Cloudflare oder den E-Mail-Dienst können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden.</p>,
       },
       {
         title: 'Cookies, Tracking und lokale Speicherung',
@@ -380,8 +171,8 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
         title: 'Rechtsgrundlagen und Speicherdauer',
         body: (
           <>
-            <p>Die Verarbeitung erfolgt, soweit anwendbar, auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur technischen Sicherheit, Stabilität und Bearbeitung von Anfragen.</p>
-            <p>Technische Betriebsdaten, Sicherheitsprotokolle und E-Mail-Kommunikation werden nur so lange verarbeitet, wie dies für Betrieb, Sicherheit, Bearbeitung der Anfrage oder gesetzliche Pflichten erforderlich ist.</p>
+            <p>Für die Bereitstellung und Sicherheit der Website und für allgemeine Anfragen stützen wir uns auf unser berechtigtes Interesse an Betrieb und Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Geht es um die Anbahnung oder Durchführung eines Vertrags mit Ihnen, ist Art. 6 Abs. 1 lit. b DSGVO einschlägig.</p>
+            <p>Anfrage-E-Mails werden nur so lange aufbewahrt, wie die Bearbeitung der Anfrage, ein daraus entstehendes Vertragsverhältnis oder gesetzliche Aufbewahrungspflichten dies erfordern. Hosting-Protokolle dienen der technischen Bereitstellung und Fehler- und Sicherheitsanalyse. Ihre Aufbewahrung richtet sich nach den dafür eingesetzten Cloudflare-Diensten und Einstellungen.</p>
           </>
         ),
       },
@@ -405,7 +196,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
     sections: [
       {
         title: 'Zweck der Website',
-        body: <p>filzinger.lab informiert über ein unabhängiges AI Product Studio, Produktlinien, Arbeitsweise und Kontaktmöglichkeiten.</p>,
+        body: <p>filzinger.lab informiert über ein unabhängiges Entwicklungsstudio für digitale und physische Produkte, Produktlinien, Arbeitsweise und Kontaktmöglichkeiten.</p>,
       },
       {
         title: 'Keine fachliche Beratung',
@@ -469,7 +260,7 @@ function LegalPage({ page }: { page: LegalPageKey }) {
   const content = legalContent[page];
 
   return (
-    <main className="legal-main">
+    <main className="legal-main" id="main-content" tabIndex={-1}>
       <section className="legal-page">
         <a className="legal-back" href="/">filzinger.lab</a>
         <header className="legal-hero">
@@ -492,7 +283,7 @@ function LegalPage({ page }: { page: LegalPageKey }) {
 
 function NotFoundPage() {
   return (
-    <main className="legal-main">
+    <main className="legal-main" id="main-content" tabIndex={-1}>
       <section className="legal-page">
         <a className="legal-back" href="/">filzinger.lab</a>
         <header className="legal-hero">
@@ -502,38 +293,5 @@ function NotFoundPage() {
         </header>
       </section>
     </main>
-  );
-}
-
-function CubeMark() {
-  return (
-    <svg className="brand-cube" viewBox="0 0 64 64" aria-hidden="true">
-      <path className="brand-cube-shell" d="M32 7 54 20v24L32 57 10 44V20L32 7Z" />
-      <path className="brand-cube-top" d="M32 7 54 20 32 32 10 20 32 7Z" />
-      <path className="brand-cube-left" d="M10 20 32 32v25L10 44V20Z" />
-      <path className="brand-cube-right" d="M54 20 32 32v25l22-13V20Z" />
-      <path className="brand-cube-lines" d="M32 7v25M10 20l22 12 22-12M32 32v25" />
-      <circle className="brand-cube-core" cx="32" cy="32" r="8.4" />
-      <circle className="brand-cube-glow" cx="32" cy="32" r="15.5" />
-    </svg>
-  );
-}
-
-function Section({ children, id, label, title }: { children: ReactNode; id: string; label: string; title: string }) {
-  return (
-    <motion.section
-      className="content-section"
-      id={id}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="section-heading">
-        <p className="eyebrow">{label}</p>
-        <h2>{title}</h2>
-      </div>
-      {children}
-    </motion.section>
   );
 }
