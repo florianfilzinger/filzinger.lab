@@ -389,7 +389,7 @@ export const studioSeoPages = [
     schemaType: 'SoftwareApplication',
     eyebrow: 'Live-Produkt',
     headline: 'WeightCoach AI: Gewichtsverlauf, Mahlzeiten und Routinen dokumentieren',
-    intro: 'WeightCoach AI ist das erste Live-Produkt von filzinger.lab. Es führt persönliche Einträge zu Gewicht, Mahlzeiten und Routinen in einem fokussierten digitalen Produkt zusammen. Es dient der eigenen Dokumentation und ersetzt keine medizinische Beratung, Diagnose oder Behandlung.',
+    intro: 'WeightCoach AI ist das erste Live-Produkt von filzinger.lab. Es unterstützt die persönliche Dokumentation von Gewicht, Mahlzeiten und Routinen. Die separate Produktwebsite beschreibt außerdem KI-gestützte Ernährungsanalyse, Fortschrittsfotos und optionale GLP-1-Dokumentation. WeightCoach AI ersetzt keine medizinische Beratung, Diagnose oder Behandlung.',
     ctaTitle: 'Ein eigenes fokussiertes Produktvorhaben besprechen',
     ctaText: 'WeightCoach AI zeigt, wie filzinger.lab einen klaren Produktkern in ein nutzbares Live-Produkt überführt. Wenn Sie an einem eigenen digitalen Produkt arbeiten, beschreiben Sie Zielgruppe, Problem und aktuellen Entwicklungsstand für eine erste Einordnung.',
     subject: 'Produktvorhaben mit filzinger.lab',

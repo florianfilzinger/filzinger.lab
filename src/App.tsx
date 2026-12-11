@@ -98,7 +98,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
   impressum: {
     label: 'Rechtliche Angaben',
     title: 'Impressum',
-    intro: 'Angaben zum Verantwortlichen für filzinger.lab.',
+    intro: 'Angaben gemäß § 5 DDG für filzinger.lab.',
     sections: [
       {
         title: 'Verantwortlich',
@@ -140,7 +140,7 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
         title: 'Verantwortlicher und Kontakt',
         body: (
           <>
-            <p>Verantwortlich für die Datenverarbeitung ist Florian Filzinger.</p>
+            <p>Verantwortlich für die Datenverarbeitung ist Florian Filzinger, Judenberg 12, 89420 Höchstädt, Deutschland.</p>
             <p>
               Kontakt: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
             </p>
@@ -155,13 +155,13 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
             <p>Beim Aufruf der Website können technisch notwendige Daten wie IP-Adresse, Zeitpunkt des Zugriffs, Browserinformationen und angeforderte Ressourcen verarbeitet werden, um die Website auszuliefern und zu sichern.</p>
             <p>Das bloße Anklicken eines E-Mail-Links öffnet lediglich das lokal konfigurierte E-Mail-Programm. Dabei wird noch keine Nachricht an filzinger.lab übermittelt.</p>
             <p>Erst wenn Besucherinnen und Besucher tatsächlich eine E-Mail senden, werden die darin enthaltenen Angaben verarbeitet, um die Anfrage zu beantworten. Dazu gehören insbesondere E-Mail-Adresse, Inhalt der Nachricht und technische Versandinformationen.</p>
-            <p>Die veröffentlichte Empfängeradresse ist eine Gmail-Adresse. Google kann daher als technischer E-Mail-Dienstleister an der Verarbeitung einer tatsächlich versandten Nachricht beteiligt sein. Beim bloßen Aufruf der Website oder Anklicken des E-Mail-Links wird keine E-Mail an filzinger.lab oder Gmail übermittelt.</p>
+            <p>Die veröffentlichte Empfängeradresse ist ein Gmail-Postfach. Google ist dadurch beim Empfang und der Verarbeitung tatsächlich versandter Nachrichten als E-Mail-Dienstleister beteiligt.</p>
           </>
         ),
       },
       {
         title: 'Hosting und technische Bereitstellung',
-        body: <p>Die Website wird über Cloudflare Pages bereitgestellt. Cloudflare kann technische Zugriffsdaten und Sicherheitsprotokolle verarbeiten. Je nach technischer Bereitstellung kann eine Verarbeitung außerhalb Deutschlands oder der Europäischen Union nicht ausgeschlossen werden.</p>,
+        body: <p>Die Website wird über Cloudflare Pages bereitgestellt. Cloudflare verarbeitet bei der Auslieferung technische Daten wie IP-Adresse, Zeitpunkt und angeforderte Ressource für Bereitstellung, Sicherheit und Fehleranalyse. Je nach technischer Verarbeitung durch Cloudflare oder den E-Mail-Dienst können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden.</p>,
       },
       {
         title: 'Cookies, Tracking und lokale Speicherung',
@@ -171,8 +171,8 @@ const legalContent: Record<LegalPageKey, { label: string; title: ReactNode; intr
         title: 'Rechtsgrundlagen und Speicherdauer',
         body: (
           <>
-            <p>Die Verarbeitung erfolgt, soweit anwendbar, auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur technischen Sicherheit, Stabilität und Bearbeitung von Anfragen.</p>
-            <p>Technische Betriebsdaten, Sicherheitsprotokolle und E-Mail-Kommunikation werden nur so lange verarbeitet, wie dies für Betrieb, Sicherheit, Bearbeitung der Anfrage oder gesetzliche Pflichten erforderlich ist.</p>
+            <p>Für die Bereitstellung und Sicherheit der Website und für allgemeine Anfragen stützen wir uns auf unser berechtigtes Interesse an Betrieb und Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Geht es um die Anbahnung oder Durchführung eines Vertrags mit Ihnen, ist Art. 6 Abs. 1 lit. b DSGVO einschlägig.</p>
+            <p>Anfrage-E-Mails werden nur so lange aufbewahrt, wie die Bearbeitung der Anfrage, ein daraus entstehendes Vertragsverhältnis oder gesetzliche Aufbewahrungspflichten dies erfordern. Hosting-Protokolle dienen der technischen Bereitstellung und Fehler- und Sicherheitsanalyse. Ihre Aufbewahrung richtet sich nach den dafür eingesetzten Cloudflare-Diensten und Einstellungen.</p>
           </>
         ),
       },

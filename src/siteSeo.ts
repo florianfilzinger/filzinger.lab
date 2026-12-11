@@ -77,8 +77,13 @@ function withEcosystemGraph(url: string, page: { headline: string; description: 
   };
 }
 
+function canonicalPath(path: string) {
+  const cleanPath = normalizePath(path);
+  return cleanPath === '/' ? cleanPath : `${cleanPath}/`;
+}
+
 function breadcrumbData(path: string, name: string) {
-  const url = `${siteUrl}${path}`;
+  const url = `${siteUrl}${canonicalPath(path)}`;
   return {
     '@type': 'BreadcrumbList',
     '@id': `${url}#breadcrumb`,
@@ -90,7 +95,7 @@ function breadcrumbData(path: string, name: string) {
 }
 
 const studioRoutes: RouteSeo[] = seoPages.map((page) => {
-  const url = `${siteUrl}${page.path}`;
+  const url = `${siteUrl}${canonicalPath(page.path)}`;
   const routeData: Record<string, unknown> = page.schemaType === 'Service'
     ? {
         '@context': 'https://schema.org',
@@ -169,7 +174,7 @@ const studioRoutes: RouteSeo[] = seoPages.map((page) => {
       };
   const jsonLd = withEcosystemGraph(url, page, routeGraph);
 
-  return { path: page.path, title: page.title, description: page.description, indexable: true, jsonLd };
+  return { path: canonicalPath(page.path), title: page.title, description: page.description, indexable: true, jsonLd };
 });
 
 const legalRoutes: RouteSeo[] = [
@@ -190,9 +195,10 @@ const legalRoutes: RouteSeo[] = [
   },
 ].map((route) => ({
   ...route,
+  path: canonicalPath(route.path),
   indexable: true,
   jsonLd: withEcosystemGraph(
-    `${siteUrl}${route.path}`,
+    `${siteUrl}${canonicalPath(route.path)}`,
     { headline: route.title.replace(' | filzinger.lab', ''), description: route.description },
     { '@context': 'https://schema.org', '@type': 'WebPage' },
   ),
@@ -203,22 +209,23 @@ const directoryRoutes: RouteSeo[] = [
   { path: '/wissen', title: 'Wissen zu AI-Produktentwicklung | filzinger.lab', description: 'Thematisch geordnete Wissensartikel zu Product Discovery, AI-MVPs, Architektur, Produktdesign, Tests und Betrieb.' },
 ].map((route) => ({
   ...route,
+  path: canonicalPath(route.path),
   indexable: true,
-  jsonLd: withEcosystemGraph(`${siteUrl}${route.path}`, { headline: route.title.replace(' | filzinger.lab', ''), description: route.description }, {
+  jsonLd: withEcosystemGraph(`${siteUrl}${canonicalPath(route.path)}`, { headline: route.title.replace(' | filzinger.lab', ''), description: route.description }, {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'CollectionPage', name: route.title.replace(' | filzinger.lab', ''), description: route.description, url: `${siteUrl}${route.path}`, isPartOf: { '@id': websiteId } },
+      { '@type': 'CollectionPage', name: route.title.replace(' | filzinger.lab', ''), description: route.description, url: `${siteUrl}${canonicalPath(route.path)}`, isPartOf: { '@id': websiteId } },
       breadcrumbData(route.path, route.title.replace(' | filzinger.lab', '')),
     ],
   }),
 }));
 
 const labAndStudioRoutes: RouteSeo[] = studioPages.map(({ path, name, title, description }) => ({
-  path,
+  path: canonicalPath(path),
   title: `${title} | ${studioName}`,
   description,
   indexable: true,
-  jsonLd: withEcosystemGraph(`${siteUrl}${path}`, { headline: name, description }, {
+  jsonLd: withEcosystemGraph(`${siteUrl}${canonicalPath(path)}`, { headline: name, description }, {
     '@graph': [breadcrumbData(path, name)],
   }),
 }));

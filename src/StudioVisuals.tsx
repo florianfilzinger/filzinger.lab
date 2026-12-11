@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 export function CubeMark() {
   return (
@@ -16,7 +16,7 @@ export function CubeMark() {
 
 export function StudioVisual({ kind, preview = false }: { kind: 'studio' | 'ai' | 'physical'; preview?: boolean }) {
   return (
-    <div className={`studio-visual studio-visual--${kind}`} aria-hidden="true">
+    <div className={`studio-visual studio-visual--${kind}`} aria-hidden={kind === 'studio' ? undefined : true}>
       {kind === 'studio' ? <OrbitDrawing /> : kind === 'ai' ? <SystemDrawing /> : (
         <img className="studio-visual__cube" src="/studio/makerworld-cube.webp" width="410" height="450" alt="" decoding="async" loading={preview ? 'lazy' : undefined} />
       )}
@@ -26,40 +26,46 @@ export function StudioVisual({ kind, preview = false }: { kind: 'studio' | 'ai' 
 
 function OrbitDrawing() {
   const orbitId = useId();
+  const [paused, setPaused] = useState(false);
   return (
     <>
-      <svg className="studio-orbit" viewBox="0 0 760 560" fill="none">
-        <defs>
-          <linearGradient id={orbitId} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#80738f" stopOpacity=".22" />
-            <stop offset=".46" stopColor="#c5aedf" stopOpacity=".78" />
-            <stop offset="1" stopColor="#827294" stopOpacity=".24" />
-          </linearGradient>
-        </defs>
-        <g className="studio-orbit__guides">
-          <circle cx="380" cy="280" r="220" strokeDasharray="1 9" />
-          <circle cx="380" cy="280" r="119" strokeDasharray="2 7" />
-          <path d="M37 280h686M380 48v464" strokeDasharray="4 9" />
-          <path d="M145 110h24m-12-12v24m446 0h24m-12-12v24M145 451h24m-12-12v24m446 0h24m-12-12v24" />
-        </g>
-        <g stroke={`url(#${orbitId})`}>
-          <g className="studio-orbit__track studio-orbit__track--rising">
-            <ellipse cx="380" cy="280" rx="305" ry="125" transform="rotate(-27 380 280)" />
-            <circle className="studio-orbit__node" cx="630" cy="119" r="4" />
-            <circle className="studio-orbit__node" cx="180" cy="456" r="4" />
+      <div className={paused ? 'studio-orbit__drawing studio-orbit__drawing--paused' : 'studio-orbit__drawing'} aria-hidden="true">
+        <svg className="studio-orbit" viewBox="0 0 760 560" fill="none">
+          <defs>
+            <linearGradient id={orbitId} x1="0" y1="0" x2="1" y2="1">
+              <stop stopColor="#80738f" stopOpacity=".22" />
+              <stop offset=".46" stopColor="#c5aedf" stopOpacity=".78" />
+              <stop offset="1" stopColor="#827294" stopOpacity=".24" />
+            </linearGradient>
+          </defs>
+          <g className="studio-orbit__guides">
+            <circle cx="380" cy="280" r="220" strokeDasharray="1 9" />
+            <circle cx="380" cy="280" r="119" strokeDasharray="2 7" />
+            <path d="M37 280h686M380 48v464" strokeDasharray="4 9" />
+            <path d="M145 110h24m-12-12v24m446 0h24m-12-12v24M145 451h24m-12-12v24m446 0h24m-12-12v24" />
           </g>
-          <g className="studio-orbit__track studio-orbit__track--falling">
-            <ellipse cx="380" cy="280" rx="305" ry="125" transform="rotate(27 380 280)" />
-            <circle className="studio-orbit__node" cx="107" cy="143" r="3.25" />
+          <g stroke={`url(#${orbitId})`}>
+            <g className="studio-orbit__track studio-orbit__track--rising">
+              <ellipse cx="380" cy="280" rx="305" ry="125" transform="rotate(-27 380 280)" />
+              <circle className="studio-orbit__node" cx="630" cy="119" r="4" />
+              <circle className="studio-orbit__node" cx="180" cy="456" r="4" />
+            </g>
+            <g className="studio-orbit__track studio-orbit__track--falling">
+              <ellipse cx="380" cy="280" rx="305" ry="125" transform="rotate(27 380 280)" />
+              <circle className="studio-orbit__node" cx="107" cy="143" r="3.25" />
+            </g>
+            <g className="studio-orbit__track studio-orbit__track--level">
+              <ellipse cx="380" cy="280" rx="323" ry="70" strokeDasharray="28 6 2 6" />
+              <circle className="studio-orbit__node" cx="620" cy="327" r="3.5" />
+              <circle className="studio-orbit__node" cx="83" cy="307" r="2.75" />
+            </g>
           </g>
-          <g className="studio-orbit__track studio-orbit__track--level">
-            <ellipse cx="380" cy="280" rx="323" ry="70" strokeDasharray="28 6 2 6" />
-            <circle className="studio-orbit__node" cx="620" cy="327" r="3.5" />
-            <circle className="studio-orbit__node" cx="83" cy="307" r="2.75" />
-          </g>
-        </g>
-      </svg>
-      <div className="studio-orbit__core"><CubeMark /></div>
+        </svg>
+        <div className="studio-orbit__core"><CubeMark /></div>
+      </div>
+      <button className="studio-orbit__toggle" type="button" onClick={() => setPaused(!paused)}>
+        {paused ? 'Orbit-Animation fortsetzen' : 'Orbit-Animation pausieren'}
+      </button>
     </>
   );
 }
