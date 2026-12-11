@@ -99,7 +99,7 @@ body { background: #111114; min-width: 0; overflow-x: visible; }
   --studio-panel-radius: 1.5rem;
   --studio-mono: "Studio JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --studio-section-y: 3.5rem;
-  --studio-heading-gradient: linear-gradient(180deg, #fff, #ffffffad);
+  --studio-heading-gradient: linear-gradient(180deg, var(--studio-paper), #d5d7dc);
   --studio-card-light: radial-gradient(ellipse at 68% 12%, rgba(var(--studio-accent-rgb), .10), transparent 68%);
   position: relative;
   isolation: isolate;
@@ -256,7 +256,7 @@ body { background: #111114; min-width: 0; overflow-x: visible; }
 .studio-hero h1 em {
   display: block;
   font-style: normal;
-  background: linear-gradient(180deg, var(--studio-violet), var(--studio-label-color));
+  background: linear-gradient(180deg, #d6c9fb, var(--studio-violet));
   background-clip: text;
   color: transparent;
 }

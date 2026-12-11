@@ -102,7 +102,7 @@ export function StudioHome() {
   );
 }
 
-function ProjectList({ projects, darkPreviews = false }: { projects: readonly Project[]; darkPreviews?: boolean }) {
+function ProjectList({ projects }: { projects: readonly Project[] }) {
   return (
     <div className="studio-projects">
       {projects.map((project) => {
@@ -138,9 +138,9 @@ function ProjectList({ projects, darkPreviews = false }: { projects: readonly Pr
               </div>
             </div>
             {!!project.images?.length && <div className="studio-project__media">
-              {project.images.map(({ caption, darkSrc, ...image }) => (
+              {project.images.map(({ caption, ...image }) => (
                 <figure key={image.src}>
-                  <img {...image} src={darkPreviews && darkSrc ? darkSrc : image.src} loading="lazy" decoding="async" />
+                  <img {...image} loading="lazy" decoding="async" />
                   {caption && <figcaption>{caption}</figcaption>}
                 </figure>
               ))}
@@ -197,7 +197,7 @@ export function LabPage({ kind }: { kind: keyof typeof labs }) {
       {(kind === 'ai' || hasGallery) && (
         <section className="studio-section" id="lab-projekte">
           <div className="studio-section__heading"><h2>{kind === 'ai' ? 'AI-Projekte' : physicalProjects.length ? '3D-Projekte' : 'MakerWorld'}</h2></div>
-          {kind === 'ai' ? <ProjectList projects={aiProjects} darkPreviews /> : <PhysicalGallery />}
+          {kind === 'ai' ? <ProjectList projects={aiProjects} /> : <PhysicalGallery />}
         </section>
       )}
       <StudioContact />

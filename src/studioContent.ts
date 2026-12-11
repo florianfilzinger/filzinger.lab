@@ -40,7 +40,7 @@ export type Project = {
   problem?: string;
   approach?: string;
   stack?: readonly string[];
-  images?: readonly { src: string; darkSrc?: string; alt: string; width: number; height: number; caption?: string }[];
+  images?: readonly { src: string; alt: string; width: number; height: number; caption?: string }[];
   details?: string;
   caseStudy?: string;
   github?: string;
@@ -60,8 +60,7 @@ export const aiProjects: readonly Project[] = [
     problem: 'Verstreute Einträge erschweren einen zusammenhängenden Rückblick.',
     approach: 'Drei zusammengehörige Bereiche lassen sich in einem gemeinsamen Verlauf dokumentieren.',
     images: [{
-      src: '/studio/weightcoach-ai.webp',
-      darkSrc: '/studio/weightcoach-ai-dark.webp',
+      src: '/studio/weightcoach-ai-dark.webp',
       alt: 'Dashboard-Beispiel mit einem Diagramm zum Gewichtsverlauf',
       width: 760,
       height: 480,
