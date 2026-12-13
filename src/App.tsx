@@ -3,6 +3,8 @@ import { useEffect, type ReactNode } from 'react';
 import { AboutPage, LabPage, ProjectsPage, StudioHome } from './StudioPages';
 import { aboutPath, businessSimulationCase, contactEmail, labs, projectsPath, studioName } from './studioContent';
 import { BusinessSimulationCasePage } from './BusinessSimulationCasePage';
+import { ProjectShowcasePage } from './ProjectShowcasePage';
+import { showcases } from './showcaseData';
 import { StudioSeoPage } from './StudioSeoPage';
 import { DirectoryPage, type DirectoryGroup } from './DirectoryPage';
 import { knowledgeSeoPages } from './knowledgeSeoData';
@@ -23,7 +25,7 @@ const studioNavigation = [...studioLinks, { href: '/#contact', label: 'Kontakt' 
 const caseStudyPages = studioSeoPages.filter((page) => page.path.startsWith('/case-studies/'));
 const caseStudiesOverview = [
   'Wie lässt sich aus einem fachlichen Problem eine tragfähige Lösung ableiten? Die Case Studies zeigen, welche Aufgaben das Studio priorisiert hat, wie daraus ein Produkt oder ein automatisierter Prozess entstand und welche Funktionen sich belegen lassen.',
-  'Bei WeightCoach AI stand ein wiederkehrender Nutzerablauf im Mittelpunkt. Beim Business Simulation Lab ging es um die Frage, welche bereichsübergreifenden Risiken die Geschäftsführung zuerst prüfen sollte.',
+  'Die Beispiele reichen von einem veröffentlichten Produkt und der Digitalisierung eines schulischen Ablaufs bis zur erprobten Automatisierung in simulierten Unternehmen.',
 ] as const;
 const businessSimulationDirectoryEntry = {
   ...businessSimulationCase,
@@ -40,13 +42,14 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
   const pathname = normalizePath(initialPathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
   const legalPage = getLegalPage(pathname);
   const studioPage = getStudioSeoPage(pathname);
+  const showcase = showcases.find((project) => normalizePath(project.path) === pathname);
   const routeSeo = getRouteSeo(pathname);
   const isCaseStudiesOverview = pathname === '/case-studies';
   const isKnowledgeOverview = pathname === '/wissen';
   usePageMeta(routeSeo ?? notFoundSeo);
 
   return (
-    <div className={studioPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
+    <div className={showcase || studioPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
       <a className="skip-link" href="#main-content">Zum Inhalt</a>
       <header className="topbar">
         <a className="brand-mark" href="/" aria-label="filzinger.lab Product Studio · Startseite" aria-current={pathname === '/' ? 'page' : undefined}>
@@ -70,6 +73,8 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
         <ProjectsPage />
       ) : pathname === businessSimulationPathname ? (
         <BusinessSimulationCasePage />
+      ) : showcase ? (
+        <ProjectShowcasePage project={showcase} />
       ) : pathname === normalizePath(aboutPath) ? (
         <AboutPage />
       ) : legalPage ? (

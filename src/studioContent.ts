@@ -1,3 +1,6 @@
+import { pausenverkaufCaseStudy, talmannCaseStudy } from './portfolioCaseStudies';
+import { showcases } from './showcaseData';
+
 export const studioName = 'Filzinger Product Studio';
 export const studioDescription = 'Unabhängiges Entwicklungsstudio für KI, Software und physische Produkte. Mit AI Lab und 3D Lab unter einem Dach.';
 export const contactEmail = 'filzinger.lab@gmail.com';
@@ -38,11 +41,13 @@ export const businessSimulationCase = {
 export const studioPages = [
   { path: labs.ai.path, name: labs.ai.name, title: 'AI Lab – KI-Anwendungen und Software', description: labs.ai.description },
   { path: labs.physical.path, name: labs.physical.name, title: '3D Lab – CAD und physische Produktentwicklung', description: labs.physical.description },
-  { path: projectsPath, name: 'Projekte', title: 'Projekte aus AI Lab und 3D Lab', description: 'Veröffentlichte Produkte und laufende Entwicklung im Filzinger Product Studio. Mit Case Studies zu WeightCoach AI und Business Simulation Lab.' },
+  { path: projectsPath, name: 'Projekte', title: 'Projekte aus AI Lab und 3D Lab', description: 'Case Studies zu Software und Prozessautomatisierung sowie Project Showcases zu Gestaltung und additiver Fertigung im Filzinger Product Studio.' },
   { path: aboutPath, name: 'Über das Studio', title: 'Über das Studio', description: 'Florian Filzinger verbindet Produktstrategie, Software Engineering und physische Produktentwicklung in einem unabhängigen Studio.' },
+  ...showcases.map(({ path, name, discipline, description }) => ({ path, name, title: `${name} – ${discipline}`, description })),
 ];
 
-type ProjectStatus = 'Konzept' | 'Prototyp' | 'In Entwicklung' | 'Veröffentlicht' | 'Getesteter Demonstrator';
+type ProjectStatus = 'Konzept' | 'Prototyp' | 'In Entwicklung' | 'Veröffentlicht' | 'Getesteter Demonstrator' | 'Implementierte Anwendung' | 'Simulationsbasiertes Praxisprojekt' | 'Passform-Prototyp' | 'Gefertigtes Einzelstück';
+export type ProjectImage = { src: string; alt: string; width: number; height: number; caption?: string };
 export type Project = {
   name: string;
   summary: string;
@@ -50,10 +55,11 @@ export type Project = {
   problem?: string;
   approach?: string;
   stack?: readonly string[];
-  images?: readonly { src: string; alt: string; width: number; height: number; caption?: string }[];
+  images?: readonly ProjectImage[];
   preview?: 'business-simulation-report';
   details?: string;
   caseStudy?: string;
+  showcase?: string;
   github?: string;
   live?: string;
   demo?: string;
@@ -89,6 +95,18 @@ export const aiProjects: readonly Project[] = [
     live: 'https://weightcoach-ai.de/',
   },
   {
+    name: pausenverkaufCaseStudy.headline,
+    summary: pausenverkaufCaseStudy.description,
+    status: 'Implementierte Anwendung',
+    caseStudy: `${pausenverkaufCaseStudy.path}/`,
+  },
+  {
+    name: talmannCaseStudy.headline,
+    summary: talmannCaseStudy.description,
+    status: 'Simulationsbasiertes Praxisprojekt',
+    caseStudy: `${talmannCaseStudy.path}/`,
+  },
+  {
     name: 'Fußball Training AI',
     summary: 'Eine Anwendung zur Planung von Fußballtraining und zur Dokumentation der Entwicklung.',
     status: 'In Entwicklung',
@@ -96,7 +114,13 @@ export const aiProjects: readonly Project[] = [
   },
 ];
 
-export const physicalProjects: readonly Project[] = [];
+export const physicalProjects: readonly Project[] = showcases.map(({ name, description, status, path, cover }) => ({
+  name,
+  summary: description,
+  status,
+  showcase: path,
+  images: cover ? [cover] : undefined,
+}));
 export const makerWorldProfile: { url?: string } = {};
 
 export const physicalProcess = [

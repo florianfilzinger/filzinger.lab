@@ -1,4 +1,5 @@
 import { knowledgeSeoPages } from './knowledgeSeoData';
+import { pausenverkaufCaseStudy, talmannCaseStudy } from './portfolioCaseStudies';
 
 export type StudioSeoPage = {
   path: string;
@@ -7,6 +8,7 @@ export type StudioSeoPage = {
   schemaType: 'WebPage' | 'Service' | 'CollectionPage' | 'SoftwareApplication' | 'Article';
   eyebrow: string;
   headline: string;
+  discipline?: string;
   intro: string;
   ctaTitle: string;
   ctaText: string;
@@ -507,6 +509,8 @@ export const studioSeoPages = [
       },
     ],
   },
+  pausenverkaufCaseStudy,
+  talmannCaseStudy,
 ] as const satisfies readonly StudioSeoPage[];
 
 export const seoPages = [...studioSeoPages, ...knowledgeSeoPages] as const;

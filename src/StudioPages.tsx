@@ -28,7 +28,7 @@ export function StudioHero({ label, title, subtitle, intro, detail, children, ar
   );
 }
 
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return <a className="studio-link" href={href}>{children} <span aria-hidden="true">↗</span></a>;
 }
 
@@ -115,6 +115,7 @@ function ProjectList({ projects }: { projects: readonly Project[] }) {
         const hasMedia = hasReport || !!project.images?.length;
         const links = [
           [project.caseStudy, 'Case Study lesen'],
+          [project.showcase, 'Project Showcase ansehen'],
           [project.details, 'Produktdetails'],
           [project.live, 'Produktwebsite'],
           [project.demo, 'Live-Demo'],
@@ -176,8 +177,8 @@ export function LabPage({ kind }: { kind: keyof typeof labs }) {
   return (
     <main className="studio-main" id="main-content" tabIndex={-1}>
       <StudioHero label={lab.name} title={title} intro={lab.description} variant={kind} art={<StudioVisual kind={kind} />}>
-        <a className="studio-button" href={kind === 'ai' ? '#lab-projekte' : '#prozess'}>
-          {kind === 'ai' ? 'AI-Projekte ansehen' : 'Entwicklungsprozess'} <span aria-hidden="true">↓</span>
+        <a className="studio-button" href={kind === 'physical' && !hasGallery ? '#prozess' : '#lab-projekte'}>
+          {kind === 'ai' ? 'AI-Projekte ansehen' : hasGallery ? 'Project Showcases ansehen' : 'Entwicklungsprozess'} <span aria-hidden="true">↓</span>
         </a>
       </StudioHero>
       <section className="studio-section studio-split">
@@ -204,7 +205,7 @@ export function LabPage({ kind }: { kind: keyof typeof labs }) {
       )}
       {(kind === 'ai' || hasGallery) && (
         <section className="studio-section" id="lab-projekte">
-          <div className="studio-section__heading"><h2>{kind === 'ai' ? 'AI-Projekte' : physicalProjects.length ? '3D-Projekte' : 'MakerWorld'}</h2></div>
+          <div className="studio-section__heading"><h2>{kind === 'ai' ? 'AI-Projekte und Case Studies' : physicalProjects.length ? 'Project Showcases' : 'MakerWorld'}</h2></div>
           {kind === 'ai' ? <ProjectList projects={aiProjects} /> : <PhysicalGallery />}
         </section>
       )}
@@ -218,13 +219,13 @@ export function ProjectsPage() {
     <main className="studio-main" id="main-content" tabIndex={-1}>
       <StudioHero label={studioName} title="Projekte" intro="Eigene Anwendungen und physische Produktentwicklung. Der Status zeigt, welche Projekte bereits veröffentlicht sind und welche sich noch in Entwicklung befinden." />
       <section className="studio-section">
-        <div className="studio-section__heading"><h2>AI Lab</h2><TextLink href={labs.ai.path}>Zum AI Lab</TextLink></div>
+        <div className="studio-section__heading"><h2>AI Lab</h2><TextLink href="/case-studies/">Zu den Case Studies</TextLink></div>
         <ProjectList projects={aiProjects} />
       </section>
       <section className="studio-section studio-projects-physical">
         <div className="studio-section__heading">
           <h2>3D Lab</h2>
-          <TextLink href={`${labs.physical.path}#prozess`}>Entwicklungsprozess ansehen</TextLink>
+          <TextLink href={`${labs.physical.path}#lab-projekte`}>Zu den Project Showcases</TextLink>
         </div>
         <PhysicalGallery />
       </section>

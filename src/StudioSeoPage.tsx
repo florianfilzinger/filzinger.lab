@@ -7,11 +7,12 @@ export function StudioSeoPage({ page }: { page: StudioSeoPageData }) {
   const ctaLabel = page.ctaLabel ?? 'Produktidee besprechen';
 
   return (
-    <main className="legacy-main" id="main-content" tabIndex={-1}>
+    <main className={page.discipline ? 'legacy-main legacy-main--portfolio' : 'legacy-main'} id="main-content" tabIndex={-1}>
       <header className="hero">
         <div className="hero-content">
           <p className="eyebrow eyebrow-chip">{page.eyebrow}</p>
           <h1>{page.headline}</h1>
+          {page.discipline && <p className="legacy-portfolio-discipline" lang="en">{page.discipline}</p>}
           <p className="hero-copy">{page.intro}</p>
           <div className="hero-actions">
             <a className="primary-link" href={ctaHref}>{ctaLabel}</a>

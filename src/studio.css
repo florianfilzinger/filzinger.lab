@@ -575,6 +575,57 @@ body { background: #111114; min-width: 0; overflow-x: visible; }
 .studio-process li p { margin: .5em 0 0; font-size: .9rem; }
 .studio-process__note { margin: 1.25rem 0 0; }
 
+.legacy-main--portfolio h1, .legacy-main--portfolio h2 { hyphens: auto; }
+.legacy-portfolio-discipline {
+  margin: 0 0 .75rem;
+  color: var(--primary);
+  font-size: clamp(1.05rem, 2.3vw, 1.5rem);
+  font-weight: 700;
+}
+
+.studio-showcase .studio-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.65rem, 5.7vw, 5.1rem);
+}
+.studio-showcase__image {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--studio-rule);
+  border-radius: var(--studio-panel-radius);
+  background: var(--studio-card-light), var(--studio-panel);
+}
+.studio-showcase__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--studio-control-radius);
+}
+.studio-showcase__image figcaption {
+  margin-top: .75rem;
+  color: var(--studio-muted);
+  font-size: .85rem;
+}
+.studio-showcase__process, .studio-showcase__gallery { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.studio-showcase__gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.studio-showcase__gallery > :only-child { max-width: 41rem; }
+.studio-showcase__process h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+.studio-showcase__process p:last-child { margin-bottom: 0; }
+.studio-showcase .studio-section h2, .studio-showcase .studio-section h3 { overflow-wrap: anywhere; hyphens: auto; }
+.studio-showcase__credits { gap: 1rem; }
+.studio-showcase__credits > div { border-bottom: 1px solid var(--studio-rule); padding-bottom: .85rem; }
+.studio-showcase__credits dt { color: var(--studio-violet); }
+
+@media (min-width: 768px) {
+  .studio-showcase__process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .studio-showcase .studio-hero:has(.studio-showcase__cover) {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+}
+
 .studio-project__media--report {
   min-width: 0;
   padding: clamp(.85rem, 3vw, 2.5rem);
