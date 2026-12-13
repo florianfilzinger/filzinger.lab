@@ -35,7 +35,7 @@ export function BusinessSimulationReport() {
           </div>
           <div>
             <dt>Qualitätsrisiko <span>SKU-P40</span></dt>
-            <dd><strong>{complaintRate}</strong> Reklamationsquote (1 von 25 versandten Einheiten). Die API meldet den Status Alarm.</dd>
+            <dd><strong>{complaintRate}</strong> Reklamationsquote (1 von 25 versandten Einheiten). Status im Simulationslauf: Alarm.</dd>
           </div>
         </dl>
       </div>

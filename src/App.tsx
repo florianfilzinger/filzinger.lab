@@ -22,12 +22,13 @@ const studioNavigation = [...studioLinks, { href: '/#contact', label: 'Kontakt' 
 
 const caseStudyPages = studioSeoPages.filter((page) => page.path.startsWith('/case-studies/'));
 const caseStudiesOverview = [
-  'Die Case Studies von filzinger.lab dokumentieren die Entwicklung eigener Produkte und Demonstratoren. WeightCoach AI ist das erste Live-Produkt des Studios. Das Business Simulation Lab erprobt Management-Reporting mit synthetischen Geschäftsdaten im manuellen Testbetrieb.',
-  'WeightCoach AI entstand aus der Frage, wie sich Gewicht, Mahlzeiten und Routinen in einem fokussierten digitalen Produkt zusammenhängend dokumentieren lassen. Verstreute Notizen oder getrennte Anwendungen erschweren einen konsistenten Rückblick. Der Produktkern verbindet deshalb Eingabe, Speicherung und zeitliche Einordnung, ohne medizinische Ursachen festzustellen, Diagnosen zu erstellen oder eine bestimmte Wirkung zu versprechen.',
-  'Die Entwicklung konzentrierte sich auf eine verständliche Nutzerführung, stabile Begriffe und ein Datenmodell, das wiederkehrende Einträge sowie spätere Rückblicke unterstützt. Benutzeroberfläche, Produktlogik und Datenhaltung wurden gemeinsam betrachtet. Zum realen Betrieb gehören außerdem geschützte Zugriffe, Fehlerbehandlung und kontrollierte Änderungen. AI-Funktionen werden dabei als Teil des gesamten Ablaufs bewertet und dürfen keine medizinische Gewissheit suggerieren.',
-  'Die ausführliche Case Study zeigt, wie der begrenzte Produktkern priorisiert wurde, welche technischen und produktseitigen Abhängigkeiten sichtbar wurden und warum ein Live-Produkt fortlaufende Entscheidungen benötigt. Sie nennt keine Nutzerzahlen, Umsätze oder Wirkungsnachweise. Der aktuelle Funktions- und Produktstatus wird getrennt auf der offiziellen Produktwebsite dargestellt.',
-  'WeightCoach AI macht damit den Unterschied zwischen einem vorbereiteten Prototyp und einem betriebenen Produkt sichtbar. Ein MVP muss einen vollständigen Kernablauf unter realen Bedingungen abbilden; im laufenden Betrieb kommen Wartbarkeit, Datenzugriff und kontrollierte Releases hinzu. Der Status „live“ beschreibt ausschließlich die Bereitstellung des Produkts und keine wirtschaftliche oder gesundheitliche Wirkung.',
+  'Wie lässt sich aus einem fachlichen Problem eine tragfähige Lösung ableiten? Die Case Studies zeigen, welche Aufgaben das Studio priorisiert hat, wie daraus ein Produkt oder ein automatisierter Prozess entstand und welche Funktionen sich belegen lassen.',
+  'Bei WeightCoach AI stand ein wiederkehrender Nutzerablauf im Mittelpunkt. Beim Business Simulation Lab ging es um die Frage, welche bereichsübergreifenden Risiken die Geschäftsführung zuerst prüfen sollte.',
 ] as const;
+const businessSimulationDirectoryEntry = {
+  ...businessSimulationCase,
+  description: 'Getesteter Demonstrator für strategische Prozessautomatisierung. Ein Management-Briefing verbindet simulierte Geschäftsdaten, betriebswirtschaftliche Analyse und kontrollierte KI-Priorisierung.',
+};
 const knowledgeGroups: DirectoryGroup[] = [
   { title: 'Product Studio, Discovery und MVP', pages: knowledgeSeoPages.filter((page) => /product-studio|ai-mvp-entwickeln|produktidee-validieren|kosten-eines-ai-mvp/.test(page.path)) },
   { title: 'Architektur und Modellintegration', pages: knowledgeSeoPages.filter((page) => /produkt-architektur|llm-in-produkte|build-vs-buy/.test(page.path)) },
@@ -74,7 +75,7 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
       ) : legalPage ? (
         <LegalPage page={legalPage} />
       ) : isCaseStudiesOverview ? (
-        <DirectoryPage eyebrow="Case Studies" title="Case Studies" intro="Reale Produktarbeit, zentrale Entscheidungen und technische Umsetzung im Überblick." overview={caseStudiesOverview} groups={[{ title: 'Case Studies aus dem AI Lab', pages: [...caseStudyPages, businessSimulationCase] }]} />
+        <DirectoryPage eyebrow="Case Studies" title="Case Studies" intro="Business Analysis, AI Solutions Architecture und Product Engineering anhand eigener Projekte des Filzinger Product Studios." overview={caseStudiesOverview} groups={[{ title: 'Case Studies aus dem AI Lab', pages: [...caseStudyPages, businessSimulationDirectoryEntry] }]} />
       ) : isKnowledgeOverview ? (
         <DirectoryPage eyebrow="Wissen" title="Wissen zu AI-Produkten" intro="Alle bestehenden Artikel zu Produktstrategie, Entwicklung, Design, Tests und Betrieb thematisch geordnet." groups={knowledgeGroups} />
       ) : studioPage ? (
