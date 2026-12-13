@@ -417,7 +417,14 @@ main {
 .site-footer__brand { display: grid; gap: 10px; line-height: 1.5; }
 .site-footer__tagline { color: rgba(204, 195, 217, 0.38); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
 .site-footer__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.site-footer__groups nav { display: grid; align-content: start; justify-content: start; gap: 10px; }
+.site-footer__groups nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
 .site-footer__label { margin-bottom: 4px; color: rgba(204, 195, 217, 0.42); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
 
 .site-footer nav {
@@ -441,8 +448,8 @@ main {
 
 .directory-main { padding-bottom: 72px; }
 .directory-hero { min-height: auto; padding-bottom: 72px; }
-.directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.directory-card { display: flex; min-height: 220px; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; background: var(--surface); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 18px; }
+.directory-card { display: flex; min-height: 220px; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; background: var(--surface); overflow-wrap: break-word; hyphens: auto; transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
 .directory-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .directory-card h3 { margin: 0; color: var(--text); font-family: "Hanken Grotesk", Inter, sans-serif; font-size: 23px; }
 .directory-card p { margin: 16px 0 24px; color: var(--muted-strong); line-height: 1.65; }

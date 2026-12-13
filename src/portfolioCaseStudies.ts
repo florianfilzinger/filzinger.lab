@@ -1,4 +1,21 @@
+import type { ProjectImage } from './studioContent';
 import type { StudioSeoPage } from './studioSeoData';
+
+type PortfolioItem = { title: string; detail: string };
+type PortfolioSection = StudioSeoPage['sections'][number] & {
+  flow?: readonly PortfolioItem[];
+  stack?: readonly PortfolioItem[];
+  image?: ProjectImage;
+  metricGroups?: readonly { title: string; values: readonly { label: string; value: string }[] }[];
+};
+
+export type PortfolioCaseStudy = Omit<StudioSeoPage, 'sections'> & {
+  discipline: string;
+  displayHeadline?: string;
+  cover?: ProjectImage;
+  workflow?: { intake: PortfolioItem; branches: readonly PortfolioItem[] };
+  sections: readonly PortfolioSection[];
+};
 
 export const pausenverkaufCaseStudy = {
   path: '/case-studies/pausenverkauf',
@@ -8,43 +25,57 @@ export const pausenverkaufCaseStudy = {
   eyebrow: 'AI Lab · Implementierte Anwendung',
   headline: 'Pausenverkaufs-App',
   discipline: 'Digital Process Optimization & Application Development',
-  intro: 'Die Anwendung verbindet Vorbestellung, Guthaben und Ausgabe im schulischen Pausenverkauf. Die Schülerfirma erhält vor dem Verkauf eine Übersicht über die bestellten Mengen und kann nach der Pause nachvollziehen, welche Bestellungen ausgegeben wurden.',
+  intro: 'Die Schülerfirma braucht Bestellmengen für den Einkauf. Am Stand zählt die schnelle Zuordnung. Die App verbindet beide Aufgaben über den Verkaufstag und trennt Vorbestellung, Kasse und Ausgabe.',
+  cover: {
+    src: '/studio/pausenverkauf-bestellung.webp',
+    alt: 'Bestellansicht mit Verkaufstag, Produktkarten und einem Pausenbrot im Warenkorb. Die Vorschau zeigt aktuelles und verbleibendes Guthaben.',
+    width: 976,
+    height: 846,
+    caption: 'Bestellansicht der lokalen Anwendung mit synthetischen Testdaten',
+  },
   ctaTitle: 'Einen Arbeitsablauf digitalisieren',
-  ctaText: 'Für ein ähnliches Vorhaben klären wir zuerst, welche Informationen zwischen Bestellung, Bereitstellung und Ausgabe verlässlich übergeben werden müssen.',
+  ctaText: 'Welche Informationen müssen von der Bestellung bis zur Ausgabe verlässlich übergeben werden? Diese Frage steht am Anfang eines ähnlichen Projekts.',
   subject: 'Anfrage zur Digitalisierung eines Arbeitsablaufs',
   ctaLabel: 'Projekt besprechen',
   sections: [
     {
-      title: 'Ausgangslage und Prozessanalyse',
+      title: 'Vom Sortiment bis zur Ausgabe',
       paragraphs: [
-        'Der Pausenverkauf hat zwei unterschiedliche Zeithorizonte. Einkauf und Vorbereitung brauchen die Bestellmengen vorab. Das Ausgabeteam muss am Stand in kurzer Zeit die passende Bestellung finden. Die Anwendung verbindet beide Aufgaben über den geplanten Verkaufstag.',
-        'Die zentrale Entscheidung war, Vorbestellungen vom Verkauf am Stand zu trennen. Ein fester Bestellschluss schafft einen nachvollziehbaren Planungsstand. Bei der Ausgabe genügt die Abholnummer, um eine bereits bestätigte Bestellung zu finden.',
+        'Der Bestellschluss schafft einen festen Stand für den Einkauf. An der Ausgabe verbindet eine Abholnummer die vorbereitete Bestellung mit der Abholung.',
+      ],
+      flow: [
+        { title: 'Vorbestellen', detail: 'Verkaufstag wählen, Warenkorb und Guthaben prüfen.' },
+        { title: 'Einkauf planen', detail: 'Bestellmengen je Artikel und Verkaufstag zusammenfassen.' },
+        { title: 'Bestellung ausgeben', detail: 'Vorgang in der Tagesliste oder per Abholnummer finden und als abgeholt markieren.' },
+        { title: 'Tag abschließen', detail: 'Ausgegebene, offene und stornierte Bestellungen getrennt auswerten.' },
+      ],
+      image: {
+        src: '/studio/pausenverkauf-abholung.webp',
+        alt: 'Bestellverlauf mit einer bestätigten Bestellung, Abholnummer und Stornofrist.',
+        width: 976,
+        height: 606,
+        caption: 'Bestellverlauf und Abholnummer mit synthetischen Testdaten',
+      },
+    },
+    {
+      title: 'Systemarchitektur',
+      paragraphs: [
+        'Die Schule richtet Schülerzugänge ohne private E-Mail-Adresse ein. Rollen trennen Bestellung, Ausgabe, Kasse und Verwaltung. Die Kassenansicht bucht Bareinzahlungen auf das Guthaben und hält Korrekturen nachvollziehbar.',
+      ],
+      stack: [
+        { title: 'React · TypeScript · Vite', detail: 'Weboberfläche für die vier Rollen.' },
+        { title: 'Supabase', detail: 'Anmeldung und rollenabhängiger Zugriff.' },
+        { title: 'PostgreSQL', detail: 'Verbindliche Preisprüfung, Bestellungen und Guthabenbuchungen.' },
       ],
     },
     {
-      title: 'Funktionsumfang und Benutzerführung',
+      title: 'Eigenleistung und Ergebnis',
       paragraphs: [
-        '<strong>Bestellung.</strong> Schülerinnen und Schüler aktivieren einen von der Schule eingerichteten Zugang ohne private E-Mail-Adresse. Sie wählen den Verkaufstag, sehen den Bestellschluss und prüfen Warenkorb und Guthaben vor dem Absenden. Die Bestellübersicht zeigt den Status, die Abholnummer und die Möglichkeit zum fristgerechten Storno.',
-        '<strong>Ausgabe und Kasse.</strong> Das Ausgabeteam arbeitet mit der Liste für den aktuellen Verkaufstag oder sucht nach der Abholnummer. Eine eigene Kassenansicht unterstützt Bareinzahlungen auf das Guthaben und die nachvollziehbare Korrektur von Fehlbuchungen.',
-        '<strong>Verwaltung.</strong> Die Schülerfirma verwaltet Sortiment, Verkaufstage und Zugänge. Die Einkaufsübersicht fasst benötigte Mengen zusammen. Der Tagesabschluss unterscheidet ausgegebene, offene und stornierte Bestellungen.',
-      ],
-    },
-    {
-      title: 'Architektur und Produktentscheidungen',
-      paragraphs: [
-        'Die Weboberfläche basiert auf React, TypeScript und Vite. Supabase und PostgreSQL übernehmen Anmeldung, Datenhaltung und verbindliche Bestell- und Guthabenbuchungen. Die Oberfläche zeigt den voraussichtlichen Betrag, die verbindliche Prüfung erfolgt serverseitig.',
-        'Bestellung, Ausgabe, Kasse und Verwaltung haben getrennte Rollen. Jede Ansicht zeigt die Angaben und Aktionen für die jeweilige Aufgabe. Bestell- und Guthabendaten werden online verarbeitet, damit der am Gerät sichtbare Stand keine abgeschlossene Buchung vortäuscht.',
-      ],
-    },
-    {
-      title: 'Funktionsstand und praktischer Nutzen',
-      paragraphs: [
-        'Die Abläufe sind im Anwendungscode umgesetzt. Das Repository enthält automatisierte Prüfungen unter anderem für Bestellung, Ausgabe, Guthabenbuchung und die Trennung von Rollen. Daraus lässt sich keine Aussage über Umfang oder Dauer eines laufenden Schulbetriebs ableiten.',
-        'Vorbestellungen können den Einkauf besser planbar machen. Die Zuordnung per Abholnummer kann die Suche am Stand verkürzen, und der Tagesabschluss schafft eine Grundlage für die Nachbereitung. Gemessene Wartezeiten, Einsparungen und Nutzungszahlen liegen für diese Case Study nicht vor.',
+        'Die Umsetzung spannt den digitalen Ablauf vom Katalog bis zum Tagesabschluss. Das Repository enthält automatisierte Prüfungen für Bestellung, Ausgabe, Guthaben und Rollentrennung. Die Anwendung liefert eine Grundlage für Einkaufsplanung und Nachbereitung. Umfang des Schulbetriebs, Wartezeiten und Einsparungen sind hier nicht belegt.',
       ],
     },
   ],
-} as const satisfies StudioSeoPage;
+} as const satisfies PortfolioCaseStudy;
 
 export const talmannCaseStudy = {
   path: '/case-studies/talmann-unternehmensautomatisierung',
@@ -53,48 +84,67 @@ export const talmannCaseStudy = {
   schemaType: 'Article',
   eyebrow: 'AI Lab · Simulationsbasiertes Praxisprojekt',
   headline: 'Talmann Prozessautomatisierung',
-  discipline: 'MCP & AI Agent Architecture',
-  intro: 'In einem Weiterbildungsprojekt entwickelte ein Team einen Automatisierungsprototyp für einen fiktiven Antriebstechnikhersteller. Die Fallstudie zeigt die umgesetzte Orchestrierung für Kundenservice, Vertrieb und Qualitätsmanagement und ordnet MCP als mögliche Erweiterung ein.',
-  ctaTitle: 'Automatisierungspotenzial im eigenen Prozess prüfen',
+  displayHeadline: 'Talmann Prozess\u00adautomatisierung',
+  discipline: 'AI Agent & Process Automation',
+  intro: 'Für einen fiktiven Antriebstechnikhersteller entwickelte das Projektteam einen gemeinsamen Eingang für Anfragen. Ein KI-gestützter Router ordnet Vorgänge den Abläufen für Kundenservice, Qualität und Vertrieb zu.',
+  workflow: {
+    intake: { title: 'Zentraler Eingang', detail: 'Gemini klassifiziert Anfragen. n8n leitet sie an den zuständigen Fachablauf weiter.' },
+    branches: [
+      { title: 'Service', detail: 'Auftragsstand abrufen und Antwortentwurf vorbereiten.' },
+      { title: 'Qualität', detail: 'Reklamation erfassen und Kennzahlen prüfen.' },
+      { title: 'Vertrieb', detail: 'Lead erfassen und nach Auftragswert priorisieren.' },
+    ],
+  },
+  ctaTitle: 'Prozess gemeinsam prüfen',
   ctaText: 'Ausgangspunkt sind die wiederkehrenden Vorgänge, ihre Datenquellen und die Entscheidungen, die Mitarbeitende weiterhin übernehmen.',
   subject: 'Anfrage zur Analyse eines Automatisierungsvorhabens',
   ctaLabel: 'Projekt besprechen',
   sections: [
     {
-      title: 'Geschäftsprozesse im Fallszenario',
+      title: 'Aufgabe und Entscheidung',
       paragraphs: [
-        'Das fiktive Fallszenario setzt 320 Kundenanfragen pro Woche und einen Standardfallanteil von 62 % an. Das Qualitätsmanagement erkennt Auffälligkeiten erst verzögert, und Vertriebsanfragen bleiben bei manueller Zuordnung länger liegen. Das Team priorisierte wiederkehrende Schritte mit klaren Eingaben und prüfbaren Ergebnissen.',
-        'Die zentrale Entscheidung war ein gemeinsamer Eingang für Anfragen mit eigenständigen Fachabläufen. Damit kann jeder Bereich auf seine Daten und Entscheidungskriterien zugreifen. Unklare Vorgänge bleiben bei den zuständigen Mitarbeitenden.',
+        'Das fiktive Szenario setzt 320 Kundenanfragen pro Woche und 62 % Standardfälle an. Die Fachbereiche brauchen unterschiedliche Daten und Regeln. Deshalb trennt die Architektur die zentrale Zuordnung von den Fachabläufen. Unklare Vorgänge und Kundenantworten bleiben bei Mitarbeitenden.',
       ],
     },
     {
-      title: 'Fachabläufe und Orchestrierung',
+      title: 'Technologie und Schnittstellen',
       paragraphs: [
-        '<strong>Kundenservice.</strong> Auftragsdaten abrufen und Antwortentwürfe vorbereiten. Unklare Fälle werden zur manuellen Bearbeitung weitergegeben.',
-        '<strong>Qualitätsmanagement.</strong> Reklamationen erfassen, Kennzahlen auswerten und bei einer Überschreitung der festgelegten Schwelle einen internen Hinweis auslösen.',
-        '<strong>Vertrieb.</strong> Leads aufnehmen, nach geschätztem Auftragswert priorisieren und zuständige Mitarbeitende informieren.',
+        'Eine direkte API-Anbindung versorgt den Prototyp mit simulierten Geschäftsdaten. MCP bleibt eine mögliche Erweiterung für den Zugriff von Agenten auf Fachwerkzeuge. Eine Umsetzung ist in den Projektexporten nicht belegt.',
+      ],
+      stack: [
+        { title: 'n8n', detail: 'Orchestrierung und Anbindung der Fachabläufe.' },
+        { title: 'Gemini', detail: 'Textklassifikation und Antwortentwürfe.' },
+        { title: 'REST-Mock-API', detail: 'Simulierte Auftrags- und Geschäftsdaten.' },
+        { title: 'Neon PostgreSQL · Resend', detail: 'Vorgangsdaten und interne Testbenachrichtigungen.' },
       ],
     },
     {
-      title: 'KI-Architektur, Schnittstellen und MCP',
+      title: 'Eigenleistung und Teststand',
       paragraphs: [
-        'n8n steuert die Fachabläufe. Gemini unterstützt die Textklassifikation und die Erstellung von Antwortentwürfen. Eine REST-Mock-API liefert simulierte Geschäftsdaten, Neon PostgreSQL hält ausgewählte Vorgänge fest und Resend dient für interne Testbenachrichtigungen.',
-        'Die KI übernimmt klar begrenzte Aufgaben. Regeln und Schnittstellen bestimmen die weitere Verarbeitung, Kundenantworten bleiben unter menschlicher Kontrolle. MCP kommt als mögliche Schnittstelle zwischen Agenten und Fachwerkzeugen infrage. Die vorliegenden Workflow-Exporte belegen eine direkte API-Anbindung. Eine MCP-Integration ist für den Prototyp nicht nachgewiesen.',
+        'Mein Beitrag lag in der Zuordnung eingehender Anfragen und der Verbindung der Fachabläufe. Ich wirkte an der technischen Erprobung und Modellrechnung mit. Die Fachabläufe entstanden im Team.',
+        'Ausgewählte Testläufe dokumentieren Weiterleitung, Auftragsabfragen, Lead-Erfassung, Datenbankeinträge, Testbenachrichtigungen und Qualitätsalarme. Produktivbetrieb und repräsentative Zuordnungsqualität sind nicht nachgewiesen.',
       ],
     },
     {
-      title: 'Erprobte Funktionen und eigener Beitrag',
+      title: 'Modellrechnung',
       paragraphs: [
-        'Die Projektunterlagen dokumentieren ausgewählte Testläufe für Zuordnung und Weiterleitung, Auftragsabfragen, Lead-Verarbeitung, Datenbankeinträge, interne Testmails und Qualitätsalarme. Die Tests fanden in der simulierten Umgebung statt. Eine repräsentative Messung der Zuordnungsqualität und ein Produktivbetrieb sind nicht belegt.',
-        'Mein Schwerpunkt lag auf der Zuordnung eingehender Anfragen und der Verbindung der Fachabläufe. Ich wirkte an der technischen Erprobung und der Vorbereitung der Wirtschaftlichkeitsbetrachtung mit. Die Fachabläufe und das Gesamtkonzept entstanden im Team.',
+        'Das Modell setzt 30 % weniger Bearbeitungszeit für Standardfälle und 10 % geringere Fehlerkosten an. Im Basisszenario kommen drei zusätzliche Aufträge pro Jahr hinzu. Es unterstellt gleichmäßigen Nutzen ab dem ersten Monat. Die Werte sind Prognosen für das Fallszenario. Kundeneinsparungen wurden nicht gemessen.',
       ],
-    },
-    {
-      title: 'Wirtschaftliches Potenzial laut Modellrechnung',
-      paragraphs: [
-        'Das Basisszenario rechnet mit 30 % weniger Bearbeitungszeit bei Standardanfragen, 10 % geringeren Fehlerkosten und dem Deckungsbeitrag aus drei zusätzlichen Aufträgen pro Jahr. Bei angenommenen <strong>24.000 € Kosten im ersten Jahr</strong> ergeben sich <strong>39.541 € jährlicher Modellnutzen</strong>, rechnerisch 64,8 % ROI im ersten Jahr und rund 6,4 Monate bis zur Amortisation.',
-        'Ohne zusätzliche Aufträge sinkt der Modellnutzen auf 26.041 €. Der modellierte ROI beträgt dann 8,5 %, die rechnerische Amortisationsdauer rund 10,8 Monate. Die Rechnung unterstellt gleichmäßigen Nutzen ab dem ersten Monat. Frei werdende Arbeitszeit führt nur bei entsprechender Verwertung zu wirtschaftlichem Nutzen. Kundeneinsparungen wurden nicht gemessen.',
+      metricGroups: [
+        { title: 'Basisszenario', values: [
+          { label: 'Modellnutzen pro Jahr', value: '39.541 €' },
+          { label: 'Kosten im ersten Jahr', value: '24.000 €' },
+          { label: 'ROI im ersten Jahr', value: '64,8 %' },
+          { label: 'Amortisation', value: '6,4 Monate' },
+        ] },
+        { title: 'Ohne zusätzliche Aufträge', values: [
+          { label: 'Modellnutzen pro Jahr', value: '26.041 €' },
+          { label: 'ROI im ersten Jahr', value: '8,5 %' },
+          { label: 'Amortisation', value: '10,8 Monate' },
+        ] },
       ],
     },
   ],
-} as const satisfies StudioSeoPage;
+} as const satisfies PortfolioCaseStudy;
+
+export const portfolioCaseStudies: readonly PortfolioCaseStudy[] = [pausenverkaufCaseStudy, talmannCaseStudy];

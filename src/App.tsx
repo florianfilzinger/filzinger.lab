@@ -4,6 +4,8 @@ import { AboutPage, LabPage, ProjectsPage, StudioHome } from './StudioPages';
 import { aboutPath, businessSimulationCase, contactEmail, labs, projectsPath, studioName } from './studioContent';
 import { BusinessSimulationCasePage } from './BusinessSimulationCasePage';
 import { ProjectShowcasePage } from './ProjectShowcasePage';
+import { PortfolioCasePage } from './PortfolioCasePage';
+import { portfolioCaseStudies } from './portfolioCaseStudies';
 import { showcases } from './showcaseData';
 import { StudioSeoPage } from './StudioSeoPage';
 import { DirectoryPage, type DirectoryGroup } from './DirectoryPage';
@@ -42,6 +44,7 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
   const pathname = normalizePath(initialPathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
   const legalPage = getLegalPage(pathname);
   const studioPage = getStudioSeoPage(pathname);
+  const portfolioCase = portfolioCaseStudies.find((page) => page.path === pathname);
   const showcase = showcases.find((project) => normalizePath(project.path) === pathname);
   const routeSeo = getRouteSeo(pathname);
   const isCaseStudiesOverview = pathname === '/case-studies';
@@ -49,7 +52,7 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
   usePageMeta(routeSeo ?? notFoundSeo);
 
   return (
-    <div className={showcase || studioPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
+    <div className={portfolioCase || showcase || studioPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
       <a className="skip-link" href="#main-content">Zum Inhalt</a>
       <header className="topbar">
         <a className="brand-mark" href="/" aria-label="filzinger.lab Product Studio · Startseite" aria-current={pathname === '/' ? 'page' : undefined}>
@@ -73,6 +76,8 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
         <ProjectsPage />
       ) : pathname === businessSimulationPathname ? (
         <BusinessSimulationCasePage />
+      ) : portfolioCase ? (
+        <PortfolioCasePage page={portfolioCase} />
       ) : showcase ? (
         <ProjectShowcasePage project={showcase} />
       ) : pathname === normalizePath(aboutPath) ? (

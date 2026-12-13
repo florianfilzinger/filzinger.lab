@@ -99,6 +99,7 @@ export const aiProjects: readonly Project[] = [
     summary: pausenverkaufCaseStudy.description,
     status: 'Implementierte Anwendung',
     caseStudy: `${pausenverkaufCaseStudy.path}/`,
+    images: [pausenverkaufCaseStudy.cover],
   },
   {
     name: talmannCaseStudy.headline,

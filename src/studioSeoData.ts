@@ -8,7 +8,6 @@ export type StudioSeoPage = {
   schemaType: 'WebPage' | 'Service' | 'CollectionPage' | 'SoftwareApplication' | 'Article';
   eyebrow: string;
   headline: string;
-  discipline?: string;
   intro: string;
   ctaTitle: string;
   ctaText: string;
