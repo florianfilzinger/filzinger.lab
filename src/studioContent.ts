@@ -25,14 +25,24 @@ export const labs = {
 
 export const projectsPath = '/projekte/';
 export const aboutPath = '/studio/';
+export const businessSimulationCase = {
+  path: '/case-studies/business-simulation-lab/',
+  title: 'Business Simulation Lab – Executive Intelligence',
+  headline: 'Business Simulation Lab',
+  seoTitle: 'Business Simulation Lab | AI Solutions Architecture',
+  description: 'Fallstudie eines KI-gestützten Management-Reportings: Unternehmenssimulation, betriebswirtschaftliche Risikoanalyse, kontrollierte KI und nachvollziehbare Versandprozesse.',
+  status: 'Getesteter Demonstrator',
+  date: '2026-12',
+} as const;
+
 export const studioPages = [
   { path: labs.ai.path, name: labs.ai.name, title: 'AI Lab – KI-Anwendungen und Software', description: labs.ai.description },
   { path: labs.physical.path, name: labs.physical.name, title: '3D Lab – CAD und physische Produktentwicklung', description: labs.physical.description },
-  { path: projectsPath, name: 'Projekte', title: 'Projekte aus AI Lab und 3D Lab', description: 'Veröffentlichte Produkte und laufende Entwicklung im Filzinger Product Studio. Mit Produktdetails und der Case Study zu WeightCoach AI.' },
+  { path: projectsPath, name: 'Projekte', title: 'Projekte aus AI Lab und 3D Lab', description: 'Veröffentlichte Produkte und laufende Entwicklung im Filzinger Product Studio. Mit Case Studies zu WeightCoach AI und Business Simulation Lab.' },
   { path: aboutPath, name: 'Über das Studio', title: 'Über das Studio', description: 'Florian Filzinger verbindet Produktstrategie, Software Engineering und physische Produktentwicklung in einem unabhängigen Studio.' },
 ];
 
-type ProjectStatus = 'Konzept' | 'Prototyp' | 'In Entwicklung' | 'Veröffentlicht';
+type ProjectStatus = 'Konzept' | 'Prototyp' | 'In Entwicklung' | 'Veröffentlicht' | 'Getesteter Demonstrator';
 export type Project = {
   name: string;
   summary: string;
@@ -41,6 +51,7 @@ export type Project = {
   approach?: string;
   stack?: readonly string[];
   images?: readonly { src: string; alt: string; width: number; height: number; caption?: string }[];
+  preview?: 'business-simulation-report';
   details?: string;
   caseStudy?: string;
   github?: string;
@@ -53,6 +64,13 @@ export type Project = {
 };
 
 export const aiProjects: readonly Project[] = [
+  {
+    name: businessSimulationCase.headline,
+    summary: 'Management-Reporting mit synthetischen Geschäftsdaten, betriebswirtschaftlicher Analyse und kontrollierter KI-Priorisierung für Vertrieb, Lager, Qualität und Finanzen.',
+    status: businessSimulationCase.status,
+    preview: 'business-simulation-report',
+    caseStudy: businessSimulationCase.path,
+  },
   {
     name: 'WeightCoach AI',
     summary: 'Eine Anwendung zur persönlichen Dokumentation von Gewichtsverlauf, Mahlzeiten und Routinen.',

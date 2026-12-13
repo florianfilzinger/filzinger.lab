@@ -1,4 +1,4 @@
-import { studioDescription, studioName, studioPages } from './studioContent';
+import { businessSimulationCase, studioDescription, studioName, studioPages } from './studioContent';
 import { seoPages } from './studioSeoData';
 
 export const siteUrl = 'https://filzingerlab.de';
@@ -230,7 +230,29 @@ const labAndStudioRoutes: RouteSeo[] = studioPages.map(({ path, name, title, des
   }),
 }));
 
-export const indexableRoutes: readonly RouteSeo[] = [homeRoute, ...labAndStudioRoutes, ...studioRoutes, ...directoryRoutes, ...legalRoutes];
+const businessSimulationUrl = `${siteUrl}${businessSimulationCase.path}`;
+const businessSimulationRoute: RouteSeo = {
+  path: businessSimulationCase.path,
+  title: businessSimulationCase.seoTitle,
+  description: businessSimulationCase.description,
+  indexable: true,
+  jsonLd: withEcosystemGraph(businessSimulationUrl, businessSimulationCase, {
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: businessSimulationCase.title,
+        description: businessSimulationCase.description,
+        url: businessSimulationUrl,
+        mainEntityOfPage: { '@id': `${businessSimulationUrl}#webpage` },
+        author: { '@id': personId },
+        publisher: { '@id': organizationId },
+      },
+      breadcrumbData(businessSimulationCase.path, businessSimulationCase.headline),
+    ],
+  }),
+};
+
+export const indexableRoutes: readonly RouteSeo[] = [homeRoute, ...labAndStudioRoutes, ...studioRoutes, businessSimulationRoute, ...directoryRoutes, ...legalRoutes];
 
 export const notFoundSeo: RouteSeo = {
   path: '/404',

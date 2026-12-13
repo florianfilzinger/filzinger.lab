@@ -1,21 +1,26 @@
 import { ProcessDrawing, StudioVisual } from './StudioVisuals';
+import { BusinessSimulationReport } from './BusinessSimulationReport';
 import type { ReactNode } from 'react';
 import { aboutPath, aiProjects, contactEmail, labs, makerWorldProfile, physicalProcess, physicalProjects, projectsPath, studioName, type Project } from './studioContent';
 
-function StudioHero({ label, title, intro, children, art, variant }: {
+export function StudioHero({ label, title, subtitle, intro, detail, children, art, variant }: {
   label: string;
   title: ReactNode;
+  subtitle?: ReactNode;
   intro: string;
+  detail?: ReactNode;
   children?: ReactNode;
   art?: ReactNode;
-  variant?: 'home' | 'ai' | 'physical';
+  variant?: 'home' | 'ai' | 'physical' | 'case';
 }) {
   return (
     <header className={variant ? `studio-hero studio-hero--${variant}` : 'studio-hero'}>
       <div className="studio-hero__copy">
         <p className="studio-label">{label}</p>
         <h1>{title}</h1>
+        {subtitle}
         <p className="studio-intro">{intro}</p>
+        {detail}
         {children && <div className="studio-actions">{children}</div>}
       </div>
       {art}
@@ -106,6 +111,8 @@ function ProjectList({ projects }: { projects: readonly Project[] }) {
   return (
     <div className="studio-projects">
       {projects.map((project) => {
+        const hasReport = project.preview === 'business-simulation-report';
+        const hasMedia = hasReport || !!project.images?.length;
         const links = [
           [project.caseStudy, 'Case Study lesen'],
           [project.details, 'Produktdetails'],
@@ -117,7 +124,7 @@ function ProjectList({ projects }: { projects: readonly Project[] }) {
         ] as const;
 
         return (
-          <article className={project.images?.length ? 'studio-project studio-project--media' : 'studio-project'} key={project.name}>
+          <article className={hasMedia ? 'studio-project studio-project--media' : 'studio-project'} key={project.name}>
             <div className="studio-project__copy">
               <div className="studio-project__heading">
                 <p className="studio-label">{project.status}</p>
@@ -137,8 +144,9 @@ function ProjectList({ projects }: { projects: readonly Project[] }) {
                 </div>
               </div>
             </div>
-            {!!project.images?.length && <div className="studio-project__media">
-              {project.images.map(({ caption, ...image }) => (
+            {hasMedia && <div className={hasReport ? 'studio-project__media studio-project__media--report' : 'studio-project__media'}>
+              {hasReport && <BusinessSimulationReport />}
+              {project.images?.map(({ caption, ...image }) => (
                 <figure key={image.src}>
                   <img {...image} loading="lazy" decoding="async" />
                   {caption && <figcaption>{caption}</figcaption>}

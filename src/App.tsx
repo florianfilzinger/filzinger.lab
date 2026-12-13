@@ -1,7 +1,8 @@
 import { CubeMark } from './StudioVisuals';
 import { useEffect, type ReactNode } from 'react';
 import { AboutPage, LabPage, ProjectsPage, StudioHome } from './StudioPages';
-import { aboutPath, contactEmail, labs, projectsPath, studioName } from './studioContent';
+import { aboutPath, businessSimulationCase, contactEmail, labs, projectsPath, studioName } from './studioContent';
+import { BusinessSimulationCasePage } from './BusinessSimulationCasePage';
 import { StudioSeoPage } from './StudioSeoPage';
 import { DirectoryPage, type DirectoryGroup } from './DirectoryPage';
 import { knowledgeSeoPages } from './knowledgeSeoData';
@@ -15,12 +16,13 @@ const studioLinks = [
   { href: aboutPath, label: 'Über das Studio' },
 ];
 
-const studioLandingPaths = new Set(['/', ...studioLinks.map(({ href }) => normalizePath(href))]);
+const businessSimulationPathname = normalizePath(businessSimulationCase.path);
+const studioPaths = new Set(['/', businessSimulationPathname, ...studioLinks.map(({ href }) => normalizePath(href))]);
 const studioNavigation = [...studioLinks, { href: '/#contact', label: 'Kontakt' }];
 
 const caseStudyPages = studioSeoPages.filter((page) => page.path.startsWith('/case-studies/'));
 const caseStudiesOverview = [
-  'Die Case Studies von filzinger.lab dokumentieren reale Produktarbeit anhand vorhandener Produkte. Im Mittelpunkt stehen nicht nachträglich konstruierte Erfolgsgeschichten, sondern Ausgangsproblem, Zielgruppe, Produktentscheidungen, technische Umsetzung und bewusst gesetzte Grenzen. Der derzeit veröffentlichte Fall beschreibt WeightCoach AI als erstes Live-Produkt des Studios.',
+  'Die Case Studies von filzinger.lab dokumentieren die Entwicklung eigener Produkte und Demonstratoren. WeightCoach AI ist das erste Live-Produkt des Studios. Das Business Simulation Lab erprobt Management-Reporting mit synthetischen Geschäftsdaten im manuellen Testbetrieb.',
   'WeightCoach AI entstand aus der Frage, wie sich Gewicht, Mahlzeiten und Routinen in einem fokussierten digitalen Produkt zusammenhängend dokumentieren lassen. Verstreute Notizen oder getrennte Anwendungen erschweren einen konsistenten Rückblick. Der Produktkern verbindet deshalb Eingabe, Speicherung und zeitliche Einordnung, ohne medizinische Ursachen festzustellen, Diagnosen zu erstellen oder eine bestimmte Wirkung zu versprechen.',
   'Die Entwicklung konzentrierte sich auf eine verständliche Nutzerführung, stabile Begriffe und ein Datenmodell, das wiederkehrende Einträge sowie spätere Rückblicke unterstützt. Benutzeroberfläche, Produktlogik und Datenhaltung wurden gemeinsam betrachtet. Zum realen Betrieb gehören außerdem geschützte Zugriffe, Fehlerbehandlung und kontrollierte Änderungen. AI-Funktionen werden dabei als Teil des gesamten Ablaufs bewertet und dürfen keine medizinische Gewissheit suggerieren.',
   'Die ausführliche Case Study zeigt, wie der begrenzte Produktkern priorisiert wurde, welche technischen und produktseitigen Abhängigkeiten sichtbar wurden und warum ein Live-Produkt fortlaufende Entscheidungen benötigt. Sie nennt keine Nutzerzahlen, Umsätze oder Wirkungsnachweise. Der aktuelle Funktions- und Produktstatus wird getrennt auf der offiziellen Produktwebsite dargestellt.',
@@ -43,7 +45,7 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
   usePageMeta(routeSeo ?? notFoundSeo);
 
   return (
-    <div className={studioLandingPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
+    <div className={studioPaths.has(pathname) ? 'site-shell site-shell--studio' : 'site-shell'}>
       <a className="skip-link" href="#main-content">Zum Inhalt</a>
       <header className="topbar">
         <a className="brand-mark" href="/" aria-label="filzinger.lab Product Studio · Startseite" aria-current={pathname === '/' ? 'page' : undefined}>
@@ -65,12 +67,14 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
         <LabPage kind="physical" />
       ) : pathname === normalizePath(projectsPath) ? (
         <ProjectsPage />
+      ) : pathname === businessSimulationPathname ? (
+        <BusinessSimulationCasePage />
       ) : pathname === normalizePath(aboutPath) ? (
         <AboutPage />
       ) : legalPage ? (
         <LegalPage page={legalPage} />
       ) : isCaseStudiesOverview ? (
-        <DirectoryPage eyebrow="Case Studies" title="Case Studies" intro="Reale Produktarbeit, zentrale Entscheidungen und technische Umsetzung im Überblick." overview={caseStudiesOverview} groups={[{ title: 'WeightCoach AI im Detail', pages: caseStudyPages }]} />
+        <DirectoryPage eyebrow="Case Studies" title="Case Studies" intro="Reale Produktarbeit, zentrale Entscheidungen und technische Umsetzung im Überblick." overview={caseStudiesOverview} groups={[{ title: 'Case Studies aus dem AI Lab', pages: [...caseStudyPages, businessSimulationCase] }]} />
       ) : isKnowledgeOverview ? (
         <DirectoryPage eyebrow="Wissen" title="Wissen zu AI-Produkten" intro="Alle bestehenden Artikel zu Produktstrategie, Entwicklung, Design, Tests und Betrieb thematisch geordnet." groups={knowledgeGroups} />
       ) : studioPage ? (

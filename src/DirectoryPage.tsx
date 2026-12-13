@@ -1,6 +1,6 @@
 import type { StudioSeoPage } from './studioSeoData';
 
-export type DirectoryGroup = { title: string; pages: readonly StudioSeoPage[] };
+export type DirectoryGroup = { title: string; pages: readonly Pick<StudioSeoPage, 'path' | 'headline' | 'description'>[] };
 
 export function DirectoryPage({ eyebrow, title, intro, groups, overview }: { eyebrow: string; title: string; intro: string; groups: DirectoryGroup[]; overview?: readonly string[] }) {
   return (
