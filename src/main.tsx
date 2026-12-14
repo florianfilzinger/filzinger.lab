@@ -4,6 +4,7 @@ import { App } from './App';
 import { getRouteSeo, normalizePath, notFoundSeo } from './siteSeo';
 import './styles.css';
 import './studio.css';
+import './signatureCursor.css';
 
 const root = document.getElementById('root')!;
 const pathname = window.location.pathname;

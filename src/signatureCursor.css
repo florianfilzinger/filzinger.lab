@@ -1,0 +1,73 @@
+.signature-cursor {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.signature-cursor[hidden], .signature-cursor__ink[hidden] { display: none; }
+
+.signature-cursor__core,
+.signature-cursor__ink,
+.signature-cursor__spotlight > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.signature-cursor__core {
+  width: var(--signature-core);
+  height: var(--signature-core);
+  visibility: hidden;
+  --signature-core-scale: 1;
+  --signature-core-light: .58;
+}
+.signature-cursor[data-active] .signature-cursor__core { visibility: visible; }
+
+.signature-cursor__core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fffaff;
+  box-shadow: 0 0 8px rgb(191 135 255 / calc(var(--signature-glow) * var(--signature-core-light)));
+  transform: scale(var(--signature-core-scale));
+  transition: transform 115ms ease-out, box-shadow 135ms ease-out;
+}
+
+.signature-cursor[data-intent="button"] .signature-cursor__core {
+  --signature-core-scale: 1.11;
+  --signature-core-light: 1.15;
+}
+.signature-cursor[data-intent="link"] .signature-cursor__core {
+  --signature-core-scale: 1.05;
+  --signature-core-light: .9;
+}
+.signature-cursor[data-intent="card"] .signature-cursor__core { --signature-core-light: .78; }
+.signature-cursor[data-pressed] .signature-cursor__core {
+  --signature-core-scale: .9;
+  --signature-core-light: 1.25;
+}
+
+.signature-cursor__spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.signature-cursor__spotlight[data-visible] { opacity: 1; }
+.signature-cursor__spotlight > span {
+  width: clamp(16rem, 34vw, 29rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(182 134 247 / var(--signature-spotlight)), transparent 69%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-signature-cursor-target] { cursor: none !important; }
+}
+
+@media not all and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .signature-cursor { display: none; }
+}

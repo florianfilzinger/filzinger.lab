@@ -4,6 +4,7 @@ import { AboutPage, LabPage, ProjectsPage, StudioHome } from './StudioPages';
 import { aboutPath, businessSimulationCase, contactEmail, labs, projectsPath, studioName } from './studioContent';
 import { BusinessSimulationCasePage } from './BusinessSimulationCasePage';
 import { ProjectShowcasePage } from './ProjectShowcasePage';
+import { SignatureCursor } from './SignatureCursor';
 import { PortfolioCasePage } from './PortfolioCasePage';
 import { portfolioCaseStudies } from './portfolioCaseStudies';
 import { showcases } from './showcaseData';
@@ -103,6 +104,7 @@ export function App({ initialPathname }: { initialPathname?: string } = {}) {
           <nav aria-label="Rechtliches"><span className="site-footer__label">Rechtliches</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/nutzungsbedingungen">Nutzungsbedingungen</a><a href={`mailto:${contactEmail}`}>Kontakt</a></nav>
         </div>
       </footer>
+      <SignatureCursor />
     </div>
   );
 }
